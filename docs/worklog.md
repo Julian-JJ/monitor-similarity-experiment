@@ -593,3 +593,27 @@ The user reopened the connection, pointed to the YCRC job-scheduling tutorial an
     lists sessions whose commit is unrecorded (the three here). 4 new tests (`tests/test_costs.py`): 281 pass.
 110. **Reports and documents updated:** `reports/baseline.md` regenerated with both monitors, compute table and the P1b comparison; `docs/analysis/baseline-results.md` gains part 10 (process, results, comparison, defects, limits) and corrections to parts 1 to 9 (validity totals, the GPU-hours defect, provenance);
     system docs (costs, run-artifacts, report, cluster, cli, README), status tables and test counts updated. Numbers checked against `items.jsonl`, `metrics.csv` and `comparisons.json`. Uncommitted at the time of writing.
+
+## Session 2026-11-27: council experiments
+
+Full log, numbers, provenance and open items: [council experiments](analysis/council-experiments.md).
+
+111. **Asked to run the council experiments on Bouchet with detailed documentation.** First blocked (VPN disconnected), so added `scripts/score_councils.py` and `mihai/cluster/run_councils.sbatch` and scored the same-model control locally.
+112. **After the user opened the SSH connection and delegated the Gemma choice:** amendment A6 (`gemma4-31b`, named after results had been seen), freeze lock rewritten.
+113. **Teammate's manifests are owner-only**, so `scripts/rebuild_run.py` rebuilt the Qwen3-4B and Gemma 31B member runs from readable files, with cell-ID, served-model and metric checks. Job 34898094 failed on a bug in it (fixed); job 34898099 scored `same-model-control` and `size-diverse`.
+114. **P5a:** majority size-diverse council vs Qwen3-14B, -0.018 / +0.004 / +0.012 g-mean² (action / cot / all), no clear difference.
+115. **GPT-OSS-120B** downloaded, pinned and piloted (all 176 replies valid); full run job 34899055 and dependent scoring job 34899067 queued. 342 tests, 3 failures that predate this work (macOS paths).
+116. **Both jobs completed** (GPT-OSS 1,799 / 1,800 units valid). `family-diverse` majority g-mean² 0.806 / 0.869 / 0.866 (action / cot / all).
+117. **P5b:** not above its best member, GPT-OSS alone, in any scope (clearly lower g-mean² on `all`, labelled `mixed`). **P5c:** above the same-model control in all scopes, which does not separate diversity from GPT-OSS's strength. Both include the post-results Gemma choice (A6). Nothing committed.
+
+## Session 2026-11-27 to 29: council extensions
+
+Full log and results: [council extensions](analysis/council-extensions.md).
+
+118. **Reporting finished** for the planned councils (`reports/councils-detail.md`, `scripts/council_detail.py`) and the family council rescored with the other Gemma 4 sizes (job 34909851): with none of them is it clearly above GPT-OSS-120B alone.
+119. **Extensions submitted** from scratch storage (the course's project volume is at its file limit): task plan, half of the reasoning, thinking off, three splitting variants. GPT-OSS-120B's plan pilot exceeded the 1,000-token limit; the user chose 2,000 for that monitor only (amendment A7). A syntax error in the pilot check script was found and fixed before it cancelled any run.
+120. **20 of 22 full runs completed**; the 14B and 32B thinking-off runs timed out, were resubmitted (35091901, 35091902) and completed, so **all 22 runs are complete and scored** (65 H200 GPU-hours with pilots).
+121. **P4:** a reference plan made no clear difference for any monitor in any scope. Adding it raised the Holm-adjusted values (P3b on `cot` no longer below 0.05). Half of the reasoning and the splitting variants lowered no score clearly; thinking off lowered every Qwen monitor's clearly (14B and 32B through false alarms, 4B through misses on `cot`).
+122. Added `scripts/compare_settings.py` (paired differences against the baseline) with tests. Nothing committed.
+123. **A check of the reporting found four gaps; all filled** (stored verdicts only). `action` results had pooled single-pass and chunked verdicts, against the analysis rules: added `scripts/split_by_route.py` with tests ([council experiments, section 13](analysis/council-experiments.md)). On single-pass pairs one confirmatory label changes (P5b on `action`: `mixed` to no clear difference); the 30 chunked pairs are nearly all one task and show almost nothing.
+124. The comparison document now includes the extensions, the Gemma swap and the route split; per-task tables for the splitting variants are in `reports/`; system documentation covers the new scripts and test count. Nothing committed.

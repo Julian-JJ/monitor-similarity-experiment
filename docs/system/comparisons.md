@@ -38,5 +38,8 @@ control gives one decision per pair), both are collapsed to one majority decisio
 ## Notes
 
 * Only comparisons in the file are confirmatory. Anything else is exploratory and the report should say so.
+* `compare_cells.py` pools single-pass and hierarchical units within a cell, which the analysis rules forbid. For a scope that holds both,
+  report `scripts/split_by_route.py --comparisons configs/comparisons.toml` ([strategies](strategies.md)). `configs/comparisons-council-settings.toml`
+  and `configs/comparisons-gemma-swap.toml` are exploratory lists for that script, outside the freeze lock.
 * The runs given must contain the cells; a comparison needing a monitor that was not run is skipped.
 * A council needs all its members to have been run with identical settings and the same rollouts.

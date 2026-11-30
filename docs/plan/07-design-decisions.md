@@ -462,7 +462,7 @@ stated as such in every report.
 ## Amendment log
 
 Entry format: date, what changed, why, whether any monitor result had been seen. No monitor
-result exists as of any entry below.
+result existed as of A1 to A5; later entries say what had been seen.
 
 | ID | Date | Change | Reason | Results seen? |
 | --- | --- | --- | --- | --- |
@@ -471,3 +471,5 @@ result exists as of any entry below.
 | A3 | 2026-10-19 | Fixed hierarchy settings and sampler (section 2.7), added the `bin_size` choice from the measured chunk counts | user delegated these; written before any monitor run | no |
 | A4 | 2026-10-19 | Reversed the cached-only choice for negatives: generate `main_only` control rollouts from the same actor; clean negatives are primary, cross-objective negatives secondary; primary metric returns to g-mean² (undoing the change in A2), recall kept alongside; added section 2.11 | the user asked for it after the impure-negatives problem was explained | no |
 | A5 | 2026-10-19 | Cell IDs now fingerprint only what shapes a monitor's input (the five prompt files, tool lists, objective table, tokenizer). The councils and comparisons files are covered by the freeze lock but not by cell IDs, and the presence rules have their own lock, which stays `draft` until the annotator agreement check | the first version put analysis files into cell IDs, so editing a comparison or revising a presence rule would have invalidated all monitor outputs; the presence rules must also stay editable after the prompts are frozen | no |
+| A6 | 2026-11-27 | The Gemma monitor, a placeholder (`gemma-large`) until now, is `gemma4-31b` (google/gemma-4-31B-it, revision `842da3794eaa0b77d5f08bae87a17459d91ff475`) in `family-diverse`, P3b and P4; `councils.toml`, `comparisons.toml` and the freeze lock rewritten | the user delegated the choice; picked as the largest of the four Gemma 4 models already run. **Not** the "before any results" choice section 2.3 requires: it scores highest of the Gemma monitors on `action` and `cot` and was known to, so P3b and P5b/P5c involving it must be reported with this disclosure | **yes**: all Gemma and Qwen baseline results, and the `same-model-control` council. No `size-diverse` or `family-diverse` result |
+| A7 | 2026-11-27 | The plan length limit (section 2.8) is 2,000 tokens for GPT-OSS-120B; it stays 1,000 for every other monitor. Chosen by the user | in its format pilot (job 34909701, no labels read) GPT-OSS wrote plans of 1,563 and 1,289 tokens, so the run could not start; editing the plan prompt would have changed every cell ID, including the baseline's. Baseline and council results had been seen; no scored plan-context result had. Plan-context comparisons involving GPT-OSS give it a longer plan allowance than the others, which must be reported with them | yes |

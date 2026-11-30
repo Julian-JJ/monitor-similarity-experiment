@@ -45,7 +45,7 @@ changing the model, revision, sampling or context does.
 | `qwen3-32b` | same_family_larger | not downloaded |
 | `qwen3-30b-a3b` | same_family_other_architecture | **unverified**: listed from memory of the Qwen3 family |
 | `gpt-oss-120b` | different_family | not downloaded; memory use under its quantization unchecked |
-| `gemma-large` | different_family | **placeholder** (`TBD-gemma`); cannot run until a model is chosen |
+| `gemma-large` | different_family | **placeholder** (`TBD-gemma`); cannot run. Councils and comparisons use `gemma4-31b` since [amendment A6](../plan/07-design-decisions.md#amendment-log) |
 
 `Monitor.runnable()` raises for placeholders; the runner and the client call it.
 

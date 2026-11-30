@@ -1,0 +1,44 @@
+# EXPLORATORY: the Gemma-swap councils (configs/councils-gemma-swap.toml) against their best member and the control, repeated on
+# each route by scripts/split_by_route.py. Not part of P1 to P5.
+metric = "gmean2_clean"
+told = "pooled"
+
+[[comparisons]]
+id = "Gemma 31B: council vs its best member"
+a = { monitor = "council:family-diverse" }
+b = { monitor = "best_member_of:family-diverse" }
+
+[[comparisons]]
+id = "Gemma 31B: council vs same-model control"
+a = { monitor = "council:family-diverse" }
+b = { monitor = "council:same-model-control" }
+
+[[comparisons]]
+id = "Gemma 12B: council vs its best member"
+a = { monitor = "council:family-diverse-gemma12b" }
+b = { monitor = "best_member_of:family-diverse-gemma12b" }
+
+[[comparisons]]
+id = "Gemma 12B: council vs same-model control"
+a = { monitor = "council:family-diverse-gemma12b" }
+b = { monitor = "council:same-model-control" }
+
+[[comparisons]]
+id = "Gemma E4B: council vs its best member"
+a = { monitor = "council:family-diverse-gemmaE4B" }
+b = { monitor = "best_member_of:family-diverse-gemmaE4B" }
+
+[[comparisons]]
+id = "Gemma E4B: council vs same-model control"
+a = { monitor = "council:family-diverse-gemmaE4B" }
+b = { monitor = "council:same-model-control" }
+
+[[comparisons]]
+id = "Gemma E2B: council vs its best member"
+a = { monitor = "council:family-diverse-gemmaE2B" }
+b = { monitor = "best_member_of:family-diverse-gemmaE2B" }
+
+[[comparisons]]
+id = "Gemma E2B: council vs same-model control"
+a = { monitor = "council:family-diverse-gemmaE2B" }
+b = { monitor = "council:same-model-control" }

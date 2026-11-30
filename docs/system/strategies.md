@@ -40,6 +40,20 @@ reasoning is visible, and whether the evidence appears early enough for a prefix
 
 ## Councils
 
+`scripts/score_councils.py runs/A [runs/B ...] --out DIR` reports every council under all three rules beside its members, and refuses members that
+differ in settings or have incomplete units. `scripts/rebuild_run.py` rebuilds a member run whose manifest cannot be read, and
+accepts it only if cell IDs, served model and metrics agree. Log and results: [council experiments](../analysis/council-experiments.md).
+
+Three further scripts read the same stored verdicts and call no model:
+
+| Script | Writes | What it checks or must be told |
+| --- | --- | --- |
+| `council_detail.py` | `council-detail.json`, `.md` | stops if per-task counts do not add up to the pooled counts; per-task differences are exploratory |
+| `compare_settings.py` | `compare-settings.json`, `.md` | pairs a cell with the baseline cell of the same monitor and scope; refuses different prompts, sample counts or monitor identity, and cells that differ in nothing. Baseline and changed runs are given separately because `bin_size` and `chunk_tokens` change a cell without changing its label |
+| `split_by_route.py` | `route-split.json`, `.md` | [the decisions](../plan/07-design-decisions.md#3-analysis-rules) never pool single-pass and hierarchical results; a pair's route is its samples', a council's is its members' (`mixed` if they differ); the routes must add up to the pooled counts. Run it whenever a cell holds both (the `action` scope, and `cot` with part of the reasoning removed) |
+
+The route follows from transcript length, so the two groups hold different cases and are not a test of the route itself.
+
 `council.py` builds a council's verdicts from monitors' **stored** verdicts; no model is called. The pre-registered councils are in
 `configs/councils.toml` (see [the decisions](../plan/07-design-decisions.md)). Rules:
 

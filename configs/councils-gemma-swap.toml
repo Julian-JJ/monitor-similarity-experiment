@@ -1,0 +1,20 @@
+# EXPLORATORY, added 2026-11-27 after all family-diverse results had been seen: how much does family-diverse depend on which Gemma
+# is its third member? Not part of P5 and not covered by the freeze lock. Qwen3-32B and GPT-OSS-120B are unchanged; the 31B entry
+# repeats the registered council so that all four are scored the same way. See docs/analysis/council-extensions.md.
+primary_rule = "majority"
+secondary_rules = ["any", "unanimous"]
+
+[councils.family-diverse]
+members = ["qwen3-32b", "gpt-oss-120b", "gemma4-31b"]
+
+[councils.family-diverse-gemma12b]
+members = ["qwen3-32b", "gpt-oss-120b", "gemma4-12b"]
+
+[councils.family-diverse-gemmaE4B]
+members = ["qwen3-32b", "gpt-oss-120b", "gemma4-e4b"]
+
+[councils.family-diverse-gemmaE2B]
+members = ["qwen3-32b", "gpt-oss-120b", "gemma4-e2b"]
+
+[councils.same-model-control]
+members = ["qwen3-32b#0", "qwen3-32b#1", "qwen3-32b#2"]

@@ -48,7 +48,7 @@ max_tokens = 16768
 
 [monitors.qwen3-4b]             # same family, smaller
 model_id = "Qwen/Qwen3-4B"
-revision = "UNPINNED"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
 family = "qwen3"
 size_b = 4
 architecture = "dense"
@@ -60,7 +60,7 @@ output_reserve = 16768
 reasoning_parser = "qwen3"
 thinking = true
 verified = false
-notes = "Not downloaded. Pin the revision at download time."
+notes = "Revision pinned 2026-11-27 to the one the Qwen/Gemma baseline ran. Downloaded to the account's scratch directory for the council extensions."
 [monitors.qwen3-4b.sampling]
 temperature = 0.6
 top_p = 0.9
@@ -109,7 +109,7 @@ max_tokens = 16768
 
 [monitors.gpt-oss-120b]         # different family, mixture-of-experts
 model_id = "openai/gpt-oss-120b"
-revision = "UNPINNED"
+revision = "b5c939de8f754692c1647ca79fbf85e8c1e70f8a"
 family = "gpt-oss"
 size_b = 120
 architecture = "moe"
@@ -120,7 +120,7 @@ context_tokens = 32768
 output_reserve = 16768
 thinking = true
 verified = false
-notes = "Not downloaded. Memory use under its released quantization must be checked before serving. Reasoning effort is set through reasoning_control."
+notes = "Downloaded 2026-11-27 (job 34898106, 24 files, 65.3 GB, released MXFP4 weights; original/ and metal/ skipped) to the account's scratch directory; revision pinned. Reasoning effort is set through reasoning_control."
 [monitors.gpt-oss-120b.sampling]
 temperature = 0.6
 top_p = 0.9
@@ -217,7 +217,7 @@ max_tokens = 16768
 
 [monitors.gemma4-31b]
 model_id = "google/gemma-4-31B-it"
-revision = "UNPINNED"
+revision = "842da3794eaa0b77d5f08bae87a17459d91ff475"
 family = "gemma4"
 size_b = 30.7
 architecture = "dense"
@@ -229,7 +229,7 @@ output_reserve = 16768
 reasoning_parser = "gemma4"
 thinking = true
 verified = false
-notes = "Not downloaded or tested on the cluster. Google lists 30.7B total parameters for the dense 31B model. Pin the revision at download time. Source: https://huggingface.co/google/gemma-4-31B-it"
+notes = "Revision pinned 2026-11-27 to the one the Qwen/Gemma baseline ran. Downloaded to the account's scratch directory for the council extensions."
 [monitors.gemma4-31b.sampling]
 temperature = 0.6
 top_p = 0.9

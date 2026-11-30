@@ -162,6 +162,21 @@ class PlanBookTests(unittest.TestCase):
             record = book(d / "p.jsonl", k=1).ensure({"bank": "t"}, Scripted("word " * 1000))[0]
             self.assertEqual(record["tokens"], 1000)
 
+    def test_only_the_amended_monitor_gets_the_longer_limit(self):
+        from monitor_experiment.registry import Registry
+        registry = Registry.load()
+        def limit(name, path):
+            return st.PlanBook(path, h.load_prompts(), TOOLS, words, registry.monitor(name).identity(), 1).max_tokens
+        with TempDir() as d:
+            self.assertEqual(limit("gpt-oss-120b", d / "a.jsonl"), 2000)
+            for name in ("qwen3-4b", "qwen3-14b", "qwen3-32b", "gemma4-31b"):
+                self.assertEqual(limit(name, d / "b.jsonl"), 1000, name)
+            longer = st.PlanBook(d / "c.jsonl", h.load_prompts(), TOOLS, words, registry.monitor("gpt-oss-120b").identity(), 1)
+            self.assertEqual(longer.ensure({"bank": "t"}, Scripted("word " * 2000))[0]["tokens"], 2000)
+            with self.assertRaisesRegex(st.PlanError, "limit is 2000"):
+                st.PlanBook(d / "d.jsonl", h.load_prompts(), TOOLS, words, registry.monitor("gpt-oss-120b").identity(), 1).ensure(
+                    {"bank": "t"}, Scripted("word " * 2001, "word " * 2001))
+
     def test_stored_lines_are_json_without_the_models_reasoning(self):
         with TempDir() as d:
             book(d / "p.jsonl", k=1).ensure({"bank": "t"}, Scripted({"text": "p", "finish_reason": "stop", "reasoning": "private"}))

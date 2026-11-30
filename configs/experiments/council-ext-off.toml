@@ -1,0 +1,10 @@
+# Exploratory: thinking disabled. Qwen only: the other council members share no reasoning setting with them.
+name = "council-ext-off"
+monitors = ["qwen3-4b", "qwen3-14b", "qwen3-32b"]
+rollout_sets = ["original_clean", "main_only_v1"]
+[grid]
+scope = ["action", "cot", "all"]
+reasoning = ["off"]
+[options]
+samples = 4
+concurrency = 32

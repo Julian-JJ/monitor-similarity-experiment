@@ -8,6 +8,11 @@ All are in `scripts/` and run from the repository root (`.venv/bin/python -B scr
 | `score_run.py` | compute metrics for a run directory |
 | `compare_cells.py` | the pre-registered comparisons over runs |
 | `make_report.py` | Markdown report from metrics (and comparisons) |
+| `score_councils.py` | every council under all three rules beside its members, from stored verdicts ([strategies](strategies.md)) |
+| `council_detail.py` | confusion counts, both told objectives, per task, secondary measures and per-task council differences |
+| `compare_settings.py` | each monitor and council under a changed setting minus itself under the baseline, paired (exploratory) |
+| `split_by_route.py` | single-pass and hierarchical results apart wherever one cell holds both, including comparisons on matched pairs |
+| `rebuild_run.py` | rebuild a member run whose manifest cannot be read, with identity and metric checks |
 | `presence_labels.py` | information-presence labelling |
 | `freeze.py` | show or write the prompt lock (`status`, `write`) and the presence-rules lock (`rules-status`, `rules-write`) |
 | `plan_hierarchy.py` | the original dry-run pricer for one scope and one hierarchy setting (superseded by `run_experiment.py --dry-run` for experiments) |
@@ -41,6 +46,12 @@ run_experiment.py EXPERIMENT.toml [--dry-run] [--monitor NAME] [--set PATH=VALUE
 score_run.py runs/NAME [--bootstrap 2000] [--seed 0] [--no-verify]
 compare_cells.py runs/NAME [runs/OTHER ...] [--config configs/comparisons.toml] [--councils configs/councils.toml] [--out comparisons.json]
 make_report.py runs/NAME/metrics.json [...] [--comparisons comparisons.json] [--title ...] [--out report.md]
+score_councils.py runs/A [runs/B ...] [--councils FILE] --out DIR [--bootstrap 2000] [--seed 0]
+council_detail.py runs/A [runs/B ...] [--councils FILE] --out DIR [--bootstrap 2000] [--seed 0]
+compare_settings.py --base RUN [...] --variant NAME RUN [...] [--variant ...] [--councils FILE] --out DIR
+split_by_route.py --base RUN [...] [--variant NAME RUN [...]] [--councils FILE] [--comparisons FILE] [--compare-with RUN [...]]
+                  [--comparisons-title TEXT] --out DIR
+rebuild_run.py --monitor NAME --items FILE --registry-dir DIR --experiment FILE --server-logs LOG [...] --reference-metrics CSV --out DIR
 freeze.py status | write --status draft|frozen | rules-status | rules-write --status draft|frozen
 presence_labels.py [--dir presence] candidates | sample | annotate --annotator NAME [--only-sample] | summarize [--first A --second B]
 ```

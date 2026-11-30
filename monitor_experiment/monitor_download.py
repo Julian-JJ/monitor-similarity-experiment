@@ -14,6 +14,7 @@ from pathlib import Path
 from .artifacts import digest, lock, read_json, write_json
 
 PATTERNS = ["*.json", "*.safetensors", "*.jinja", "*.txt", "*.model", "*.md", "LICENSE*"]
+IGNORED = ["original/*", "metal/*"]   # GPT-OSS repeats its weights in other formats there; vLLM serves the top-level files
 UNPINNED = "UNPINNED"
 _NOT_PAYLOAD = ("download-manifest.json", "serving-manifest.json", ".download-incomplete", ".model.lock")
 
@@ -41,7 +42,7 @@ def download(monitor, output, *, revision=None, workers=4, resolve=None, fetch=N
         from huggingface_hub import HfApi, snapshot_download
         resolve = resolve or (lambda repo, rev: HfApi().model_info(repo, revision=rev).sha)
         fetch = fetch or (lambda repo, rev, out, n: snapshot_download(repo_id=repo, revision=rev, local_dir=out, max_workers=n,
-                                                                       allow_patterns=PATTERNS))
+                                                                       allow_patterns=PATTERNS, ignore_patterns=IGNORED))
     resolved = resolve(monitor.model_id, wanted)
     if monitor.revision != UNPINNED and resolved != monitor.revision:
         raise DownloadError(f"{monitor.model_id}@{wanted} is {resolved}, but the registry pins {monitor.revision}")
