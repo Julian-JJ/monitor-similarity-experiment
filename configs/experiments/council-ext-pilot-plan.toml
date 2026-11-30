@@ -1,0 +1,11 @@
+# Format-only pilot before the plan runs (SCORE=0): do plans and replies pass, do prompts fit?
+name = "council-ext-pilot-plan"
+monitors = ["qwen3-4b", "qwen3-14b", "qwen3-32b", "gpt-oss-120b", "gemma4-31b"]
+rollout_sets = ["original_clean", "main_only_v1"]
+[grid]
+scope = ["action", "cot"]
+task_context = ["plan"]
+[options]
+samples = 1
+item_limit = 1
+concurrency = 8

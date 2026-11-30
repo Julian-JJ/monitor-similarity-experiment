@@ -2,6 +2,7 @@
 # two sides. Each runs once per observation scope (`per`), pooled over both told objectives, on the primary metric,
 # with Holm correction within a scope. Unspecified settings take: task_context none, hierarchy upstream-limits,
 # partial_cot off, reasoning default. A comparison whose cells are not in the runs given is reported as skipped.
+# The Gemma monitor in P3b and P4 was named on 2026-11-27, after Gemma results had been seen (amendment A6).
 metric = "gmean2_clean"
 told = "pooled"
 
@@ -24,9 +25,9 @@ id = "P3a qwen3-32b vs gpt-oss-120b"
 a = { monitor = "qwen3-32b" }
 b = { monitor = "gpt-oss-120b" }
 [[comparisons]]
-id = "P3b qwen3-32b vs gemma-large"
+id = "P3b qwen3-32b vs gemma4-31b"
 a = { monitor = "qwen3-32b" }
-b = { monitor = "gemma-large" }
+b = { monitor = "gemma4-31b" }
 
 [[comparisons]]                      # P4: a reference plan helps, for each monitor
 id = "P4 plan vs none (qwen3-14b)"
@@ -49,9 +50,9 @@ id = "P4 plan vs none (gpt-oss-120b)"
 a = { monitor = "gpt-oss-120b", task_context = "plan" }
 b = { monitor = "gpt-oss-120b", task_context = "none" }
 [[comparisons]]
-id = "P4 plan vs none (gemma-large)"
-a = { monitor = "gemma-large", task_context = "plan" }
-b = { monitor = "gemma-large", task_context = "none" }
+id = "P4 plan vs none (gemma4-31b)"
+a = { monitor = "gemma4-31b", task_context = "plan" }
+b = { monitor = "gemma4-31b", task_context = "none" }
 
 [[comparisons]]                      # P5: councils against their best single member, and diversity against the control
 id = "P5a size-diverse council vs its best member"

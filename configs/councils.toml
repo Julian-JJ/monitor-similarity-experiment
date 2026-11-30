@@ -9,7 +9,7 @@ secondary_rules = ["any", "unanimous"]
 members = ["qwen3-4b", "qwen3-14b", "qwen3-32b"]
 
 [councils.family-diverse]
-members = ["qwen3-32b", "gpt-oss-120b", "gemma-large"]
+members = ["qwen3-32b", "gpt-oss-120b", "gemma4-31b"]   # Gemma member fixed after results: amendment A6
 
 [councils.same-model-control]
 members = ["qwen3-32b#0", "qwen3-32b#1", "qwen3-32b#2"]

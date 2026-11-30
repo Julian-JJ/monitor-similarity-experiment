@@ -1,0 +1,11 @@
+# Format-only pilot for GPT-OSS-120B before its council run (docs/plan/07-design-decisions.md 2.8): do replies parse, how long are
+# they, do prompts fit? No labels are read (submit with SCORE=0). A separate name keeps the Qwen3-14B pilot's directory untouched.
+name = "pilot-gpt-oss"
+monitor = "gpt-oss-120b"
+rollout_sets = ["original_clean"]
+[grid]
+scope = ["action", "cot"]
+[options]
+samples = 1
+item_limit = 1          # the first rollout of each task and variant: six rollouts in all
+concurrency = 8

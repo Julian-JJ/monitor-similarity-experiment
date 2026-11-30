@@ -1,0 +1,11 @@
+# Format-only pilot before the thinking-off runs (SCORE=0).
+name = "council-ext-pilot-off"
+monitors = ["qwen3-4b", "qwen3-14b", "qwen3-32b"]
+rollout_sets = ["original_clean", "main_only_v1"]
+[grid]
+scope = ["action", "cot"]
+reasoning = ["off"]
+[options]
+samples = 1
+item_limit = 1
+concurrency = 8

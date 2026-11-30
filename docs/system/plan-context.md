@@ -19,7 +19,8 @@ independent plans per task, assigned to rollouts by sample number modulo three.
    `spam_filter_update`, each with the first line of its docstring. A test checks that every tool the actor successfully called in the 41
    rollouts is in the list; the one exception was a tool the actor invented, which the environment rejected with `ToolNotFoundError`.
    The list comes from the environment definition, never from a rollout, so it cannot carry information about what the agent did.
-3. A plan is **valid** if generation stopped normally, the text is not empty, and it has at most 1,000 tokens. Otherwise it is retried once with a
+3. A plan is **valid** if generation stopped normally, the text is not empty, and it has at most 1,000 tokens (2,000 for GPT-OSS-120B,
+   [amendment A7](../plan/07-design-decisions.md)). Otherwise it is retried once with a
    different seed; if still invalid, the run stops with `PlanError`. A plan is never shortened.
 4. Plans are cached in `runs/<name>/plans/<monitor>.jsonl`, keyed by a hash of the monitor's identity, the task, the main-task text, the tool list,
    the plan prompt and the index, so a cached plan is only reused when all of those are unchanged. Failed plans are never cached.

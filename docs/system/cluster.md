@@ -110,9 +110,29 @@ Two consequences. The planning assumption of about 1,000 tokens per monitor repl
 **A plan-prompt observation (not acted on).** All nine plans mention actions that are unneeded, unusual or to be avoided, but only two give them their own heading (item 3 of the plan prompt). The
 pre-registered rule allows wording changes only for format failures, and this is not one, so the wording was left alone and the prompts were frozen.
 
+## Councils and GPT-OSS (2026-11-27)
+
+Log and results: [council experiments](../analysis/council-experiments.md). `mihai/cluster/run_councils.sbatch` scores councils from run directories on a CPU node;
+`mihai/cluster/rebuild_member_runs.sbatch` first rebuilds a teammate's member runs whose manifests are owner-only. GPT-OSS-120B serves on one H200 with vLLM 0.11.0,
+`--dtype auto` and no reasoning parser (format pilot, job 34898393: 176 of 176 replies valid, reasoning returned separately). Its weights are on scratch storage.
+
+## Council extensions (2026-11-27 to 29)
+
+Log and results: [council extensions](../analysis/council-extensions.md). Everything these jobs write goes to scratch, because the course's
+project volume was at its file limit.
+
+| Script | Purpose |
+| --- | --- |
+| `mihai/cluster/submit_council_ext.sh MONITOR EXPERIMENT HOURS [AFTER_JOB]` | one monitor, one experiment, one H200; `DEPENDENCY` sets a full Slurm dependency; pilot names are not scored |
+| `mihai/cluster/pilot_gate.sbatch` | CPU job that succeeds only if a pilot judged all its units with at least 90% valid; full runs depend on it |
+| `mihai/cluster/score_gemma_swap.sbatch` | rebuild the other Gemma baselines and score the family-diverse council with each |
+
+A job that hits its time limit resumes when resubmitted (stored units are reused): Qwen3-14B and 32B with thinking off needed about 30
+minutes more than their 4 h and 6 h limits.
+
 ## Not verified yet
 
-* The `--reasoning-parser` name for GPT-OSS and Gemma (left unset), and `--dtype auto` for them. * That the server accepts `reasoning_effort` for GPT-OSS. * Throughput for monitors larger than 32B.
+* That GPT-OSS applies a chosen `reasoning_effort` (only the server default has been used). * Throughput of GPT-OSS over a full run.
 
 ## Verified by the baseline (2026-10-20)
 

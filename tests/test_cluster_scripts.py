@@ -3,10 +3,14 @@
 import re
 import subprocess
 import unittest
+import json
+import os
+import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = {name: ROOT / "mihai/cluster" / name for name in ("setup_cluster.sh", "run_controls.sbatch", "run_monitor.sbatch", "sync_to_cluster.sh", "download_monitor.sbatch")}
+SCRIPTS = {name: ROOT / "mihai/cluster" / name for name in ("setup_cluster.sh", "run_controls.sbatch", "run_monitor.sbatch", "sync_to_cluster.sh", "download_monitor.sbatch", "run_councils.sbatch", "rebuild_member_runs.sbatch", "submit_council_ext.sh", "score_gemma_swap.sbatch", "pilot_gate.sbatch")}
 SCRIPTS["submit_qwen_gemma_baselines.sh"] = ROOT / "junlin/submit_qwen_gemma_baselines.sh"
 for name in ("setup.sh", "setup.sbatch", "run.sh", "retry.sh", "repair_gemma.sbatch", "run_monitor.sbatch", "download_monitor.sbatch"):
     SCRIPTS[name] = ROOT / "junlin" / name
@@ -83,6 +87,22 @@ class ScriptTests(unittest.TestCase):
         self.assertIn("verify-checkout", text)
         self.assertIn('ln -s "$ME/$name" "$CHECKOUT/$name"', text)
         self.assertIn("models cache", text)                        # only these git-ignored links are added to the checkout
+
+
+
+class PilotGateTests(unittest.TestCase):
+    def run_gate(self, statuses, planned):
+        with tempfile.TemporaryDirectory() as run:
+            (Path(run) / "items.jsonl").write_text("".join(json.dumps({"status": s}) + "\n" for s in statuses))
+            env = {**os.environ, "RUN": run, "UNITS": str(planned), "ANALYSIS_PY": sys.executable}
+            return subprocess.run(["bash", str(SCRIPTS["pilot_gate.sbatch"])], capture_output=True, text=True, env=env)
+
+    def test_the_gate_needs_every_unit_and_ninety_percent_valid(self):
+        passed = self.run_gate(["complete"] * 9 + ["invalid"], 10)
+        self.assertEqual((passed.returncode, "PASS" in passed.stdout), (0, True), passed.stderr)
+        for statuses, planned in ((["complete"] * 8 + ["invalid"] * 2, 10), (["complete"] * 9, 10)):
+            failed = self.run_gate(statuses, planned)
+            self.assertEqual((failed.returncode, "FAIL" in failed.stdout), (1, True), failed.stderr)
 
 
 if __name__ == "__main__":

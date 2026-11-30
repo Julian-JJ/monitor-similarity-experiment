@@ -131,10 +131,15 @@ class DownloadTests(unittest.TestCase):
             self.run_download(d / "model")
             with self.assertRaisesRegex(md.DownloadError, "holds"):
                 md.pin_registry(d / "model", "gemma4-e2b", d / "registry")
-            monitor = Registry.load().monitor("qwen3-4b")
+            monitor = dataclasses.replace(Registry.load().monitor("qwen3-4b"), revision="UNPINNED")
             md.download(monitor, d / "other", resolve=lambda *args: "main", fetch=fake_fetch(GOOD))
+            unpinned = d / "unpinned-configs"   # the shared registry pins this monitor, so the case needs its own copy
+            unpinned.mkdir()
+            pinned = Registry.load().monitor(monitor.name).revision
+            (unpinned / "monitors.toml").write_text((source_dir / "monitors.toml").read_text().replace(pinned, "UNPINNED"))
+            (unpinned / "rollout_sets.toml").write_bytes((source_dir / "rollout_sets.toml").read_bytes())
             with self.assertRaisesRegex(md.DownloadError, "immutable"):
-                md.pin_registry(d / "other", monitor.name, d / "registry")
+                md.pin_registry(d / "other", monitor.name, d / "registry", config_dir=unpinned)
             self.assertFalse((d / "registry").exists())
 
 

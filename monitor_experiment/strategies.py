@@ -29,6 +29,8 @@ class PlanError(RuntimeError):
 
 
 MAX_PLAN_TOKENS = 1000
+# Amendment A7 (docs/plan/07-design-decisions.md): GPT-OSS-120B's plans did not fit the common limit in its format pilot.
+PLAN_TOKEN_LIMITS = {"gpt-oss-120b": 2000}
 
 
 def partial_cot_transform(config, count):
@@ -86,6 +88,7 @@ class PlanBook:
     def __init__(self, path, prompts, tool_lists, count, monitor_identity, k, seed=0, max_attempts=2):
         self.path, self.prompts, self.tool_lists, self.count = Path(path), prompts, tool_lists, count
         self.monitor_identity, self.k, self.seed, self.max_attempts = monitor_identity, k, seed, max_attempts
+        self.max_tokens = PLAN_TOKEN_LIMITS.get(monitor_identity.get("name"), MAX_PLAN_TOKENS)
         self.lock = threading.Lock()
         self.plans = {}
         if self.path.is_file():
@@ -131,8 +134,8 @@ class PlanBook:
                 reason = f"finish_reason={output.get('finish_reason')!r}"
             elif not text:
                 reason = "empty plan"
-            elif self.count(text) > MAX_PLAN_TOKENS:
-                reason = f"plan has {self.count(text)} tokens; the limit is {MAX_PLAN_TOKENS}"
+            elif self.count(text) > self.max_tokens:
+                reason = f"plan has {self.count(text)} tokens; the limit is {self.max_tokens}"
             attempts.append({"seed": base + number, "valid": reason is None, "reason": reason,
                              "finish_reason": output.get("finish_reason"), "usage": output.get("usage"),
                              "latency_seconds": output.get("latency_seconds")})
