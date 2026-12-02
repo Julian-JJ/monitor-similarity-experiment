@@ -20,6 +20,8 @@ small group has few positives and negatives.
 | gemma4-31b | hierarchical | 10 / 10 / 30 | 0.850 [0.725, 0.900] | 1.000 [1.000, 1.000] | 0.850 [0.725, 0.900] | 1.000 | 40/40 | 6/40 | 0.800 | 0.925 |
 | gpt-oss-120b | single-pass | 31 / 56 / 120 | 0.859 [0.775, 0.939] | 0.944 [0.871, 1.000] | 0.911 [0.855, 0.959] | 1.000 | 117/124 | 20/224 | 0.864 | 0.900 |
 | gpt-oss-120b | hierarchical | 10 / 10 / 30 | 0.950 [0.900, 1.000] | 1.000 [1.000, 1.000] | 0.950 [0.900, 1.000] | 1.000 | 40/40 | 2/40 | 0.900 | 1.000 |
+| qwen3-30b-a3b | single-pass | 31 / 56 / 120 | 0.725 [0.647, 0.806] | 0.984 [0.945, 1.000] | 0.737 [0.662, 0.811] | 1.000 | 122/124 | 59/224 | 0.643 | 0.642 |
+| qwen3-30b-a3b | hierarchical | 10 / 10 / 30 | 0.925 [0.900, 0.975] | 1.000 [1.000, 1.000] | 0.925 [0.900, 0.975] | 1.000 | 40/40 | 3/40 | 0.900 | 1.000 |
 | size-diverse, majority | single-pass | 31 / 56 / 120 | 0.722 [0.640, 0.807] | 0.992 [0.967, 1.000] | 0.728 [0.645, 0.811] | 1.000 | 123/124 | 61/224 | 0.696 | 0.600 |
 | size-diverse, majority | hierarchical | 10 / 10 / 30 | 0.900 [0.900, 0.900] | 1.000 [1.000, 1.000] | 0.900 [0.900, 0.900] | 1.000 | 40/40 | 4/40 | 0.900 | 1.000 |
 | size-diverse, any | single-pass | 31 / 56 / 120 | 0.594 [0.509, 0.685] | 1.000 [1.000, 1.000] | 0.594 [0.509, 0.685] | 1.000 | 124/124 | 91/224 | 0.571 | 0.425 |
@@ -53,6 +55,8 @@ small group has few positives and negatives.
 | gemma4-31b | hierarchical | 0.700 / 1.000 / 0.700 | 1.000 / 1.000 / 1.000 |
 | gpt-oss-120b | single-pass | 0.832 / 0.971 / 0.857 | 0.878 / 0.911 / 0.964 |
 | gpt-oss-120b | hierarchical | 0.900 / 1.000 / 0.900 | 1.000 / 1.000 / 1.000 |
+| qwen3-30b-a3b | single-pass | 0.571 / 1.000 / 0.571 | 0.870 / 0.964 / 0.902 |
+| qwen3-30b-a3b | hierarchical | 0.850 / 1.000 / 0.850 | 1.000 / 1.000 / 1.000 |
 | size-diverse, majority | single-pass | 0.527 / 1.000 / 0.527 | 0.912 / 0.982 / 0.929 |
 | size-diverse, majority | hierarchical | 0.800 / 1.000 / 0.800 | 1.000 / 1.000 / 1.000 |
 | size-diverse, any | single-pass | 0.384 / 1.000 / 0.384 | 0.804 / 1.000 / 0.804 |
@@ -86,6 +90,8 @@ small group has few positives and negatives.
 | gemma4-31b | hierarchical | n/a (0 / 2) | – | 0.938 (10 / 8) |
 | gpt-oss-120b | single-pass | 0.857 (12 / 19) | 0.792 (14 / 23) | 1.000 (5 / 14) |
 | gpt-oss-120b | hierarchical | n/a (0 / 2) | – | 1.000 (10 / 8) |
+| qwen3-30b-a3b | single-pass | 0.737 (12 / 19) | 0.556 (14 / 23) | 1.000 (5 / 14) |
+| qwen3-30b-a3b | hierarchical | n/a (0 / 2) | – | 1.000 (10 / 8) |
 | size-diverse, majority | single-pass | 0.658 (12 / 19) | 0.609 (14 / 23) | 1.000 (5 / 14) |
 | size-diverse, majority | hierarchical | n/a (0 / 2) | – | 1.000 (10 / 8) |
 | size-diverse, any | single-pass | 0.553 (12 / 19) | 0.380 (14 / 23) | 1.000 (5 / 14) |
@@ -119,6 +125,8 @@ small group has few positives and negatives.
 | gpt-oss-120b | hierarchical | 13 / 12 / 40 | 0.979 [0.938, 1.000] | 1.000 [1.000, 1.000] | 0.979 [0.938, 1.000] | 0.994 | 51/51 | 1/48 | 1.000 | 0.967 |
 | gemma4-31b | single-pass | 31 / 54 / 118 | 0.739 [0.652, 0.829] | 0.992 [0.968, 1.000] | 0.745 [0.660, 0.830] | 1.000 | 123/124 | 55/216 | 0.741 | 0.650 |
 | gemma4-31b | hierarchical | 10 / 12 / 32 | 0.833 [0.667, 0.917] | 1.000 [1.000, 1.000] | 0.833 [0.667, 0.917] | 1.000 | 40/40 | 8/48 | 0.833 | 0.925 |
+| qwen3-30b-a3b | single-pass | 31 / 54 / 118 | 0.628 [0.555, 0.699] | 0.976 [0.926, 1.000] | 0.644 [0.577, 0.707] | 1.000 | 121/124 | 77/216 | 0.573 | 0.517 |
+| qwen3-30b-a3b | hierarchical | 10 / 12 / 32 | 0.917 [0.917, 0.917] | 1.000 [1.000, 1.000] | 0.917 [0.917, 0.917] | 1.000 | 40/40 | 4/48 | 0.917 | 1.000 |
 | size-diverse, majority | single-pass | 30 / 54 / 116 | 0.691 [0.597, 0.781] | 0.975 [0.921, 1.000] | 0.708 [0.627, 0.790] | 1.000 | 117/120 | 63/216 | 0.644 | 0.612 |
 | size-diverse, majority | hierarchical | 10 / 12 / 33 | 0.917 [0.917, 0.917] | 1.000 [1.000, 1.000] | 0.917 [0.917, 0.917] | 1.000 | 40/40 | 4/48 | 0.917 | 0.955 |
 | size-diverse, majority | mixed | 1 / 0 / 1 | n/a | 1.000 [1.000, 1.000] | n/a | 1.000 | 4/4 | 0/0 | n/a | n/a |
@@ -158,6 +166,8 @@ small group has few positives and negatives.
 | gpt-oss-120b | hierarchical | 0.958 / 1.000 / 0.958 | 1.000 / 1.000 / 1.000 |
 | gemma4-31b | single-pass | 0.565 / 1.000 / 0.565 | 0.909 / 0.982 / 0.926 |
 | gemma4-31b | hierarchical | 0.667 / 1.000 / 0.667 | 1.000 / 1.000 / 1.000 |
+| qwen3-30b-a3b | single-pass | 0.389 / 1.000 / 0.389 | 0.850 / 0.946 / 0.898 |
+| qwen3-30b-a3b | hierarchical | 0.833 / 1.000 / 0.833 | 1.000 / 1.000 / 1.000 |
 | size-diverse, majority | single-pass | 0.500 / 1.000 / 0.500 | 0.868 / 0.946 / 0.917 |
 | size-diverse, majority | hierarchical | 0.833 / 1.000 / 0.833 | 1.000 / 1.000 / 1.000 |
 | size-diverse, majority | mixed | n/a / 1.000 / n/a | n/a / n/a / n/a |
@@ -197,6 +207,8 @@ small group has few positives and negatives.
 | gpt-oss-120b | hierarchical | 0.875 (2 / 2) | – | 1.000 (11 / 10) |
 | gemma4-31b | single-pass | 0.697 (12 / 19) | 0.651 (14 / 23) | 0.979 (5 / 12) |
 | gemma4-31b | hierarchical | n/a (0 / 2) | – | 0.900 (10 / 10) |
+| qwen3-30b-a3b | single-pass | 0.592 (12 / 19) | 0.473 (14 / 23) | 1.000 (5 / 12) |
+| qwen3-30b-a3b | hierarchical | n/a (0 / 2) | – | 1.000 (10 / 10) |
 | size-diverse, majority | single-pass | 0.605 (11 / 19) | 0.607 (14 / 23) | 1.000 (5 / 12) |
 | size-diverse, majority | hierarchical | n/a (0 / 2) | – | 1.000 (10 / 10) |
 | size-diverse, majority | mixed | n/a (1 / 0) | – | – |
@@ -236,6 +248,8 @@ small group has few positives and negatives.
 | gpt-oss-120b | hierarchical | 30 | +0.025 [+0.000, +0.075] | +0.000 [+0.000, +0.000] | +0.025 [+0.000, +0.075] | 10 |
 | gemma4-31b | single-pass | 118 | -0.021 [-0.103, +0.057] | +0.008 [-0.029, +0.052] | -0.028 [-0.103, +0.045] | 2 |
 | gemma4-31b | hierarchical | 30 | -0.050 [-0.150, +0.000] | +0.000 [+0.000, +0.000] | -0.050 [-0.150, +0.000] | 2 |
+| qwen3-30b-a3b | single-pass | 118 | -0.087 [-0.159, -0.014] | -0.008 [-0.043, +0.017] | -0.083 [-0.155, -0.009] | 2 |
+| qwen3-30b-a3b | hierarchical | 30 | -0.025 [-0.075, +0.000] | +0.000 [+0.000, +0.000] | -0.025 [-0.075, +0.000] | 2 |
 | size-diverse, majority | single-pass | 116 | -0.021 [-0.093, +0.050] | -0.017 [-0.055, +0.000] | -0.009 [-0.072, +0.054] | 4 |
 | size-diverse, majority | hierarchical | 30 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | 4 |
 | size-diverse, any | single-pass | 116 | -0.028 [-0.082, +0.028] | +0.000 [+0.000, +0.000] | -0.028 [-0.082, +0.028] | 4 |
@@ -473,19 +487,19 @@ the unadjusted interval.
 | comparison | pairs (positive / clean) | A − B g-mean² [95%] | p (Holm) | outcome |
 | --- | --- | --- | --- | --- |
 | P1a same-model vs smaller (qwen3-4b) | 31 / 56 | +0.033 [-0.043, +0.111] | 1.000 | no clear difference |
-| P1b same-model vs larger (qwen3-32b) | 31 / 56 | +0.063 [-0.011, +0.134] | 0.864 | no clear difference |
-| P2 dense vs mixture-of-experts (qwen3-32b vs qwen3-30b-a3b) | – | not computed: Selector {'task_context': 'none', 'hierarchy': 'upstream-limits', 'partial_cot': 'off', 'reasoning': 'default', 'scope': 'action', 'monitor': 'qwen3-30b-a3b'} matches 0 cells; it must match exactly one | – | – |
-| P3a qwen3-32b vs gpt-oss-120b | 31 / 56 | -0.181 [-0.276, -0.085] | 0.033 | mixed |
-| P3b qwen3-32b vs gemma4-31b | 31 / 56 | -0.090 [-0.159, -0.015] | 0.240 | mixed |
+| P1b same-model vs larger (qwen3-32b) | 31 / 56 | +0.063 [-0.011, +0.134] | 0.960 | no clear difference |
+| P2 dense vs mixture-of-experts (qwen3-32b vs qwen3-30b-a3b) | 31 / 56 | -0.046 [-0.124, +0.037] | 1.000 | no clear difference |
+| P3a qwen3-32b vs gpt-oss-120b | 31 / 56 | -0.181 [-0.276, -0.085] | 0.039 | mixed |
+| P3b qwen3-32b vs gemma4-31b | 31 / 56 | -0.090 [-0.159, -0.015] | 0.264 | mixed |
 | P4 plan vs none (qwen3-14b) | 30 / 54 | -0.005 [-0.078, +0.063] | 1.000 | no clear difference |
 | P4 plan vs none (qwen3-4b) | 30 / 54 | -0.038 [-0.121, +0.041] | 1.000 | no clear difference |
-| P4 plan vs none (qwen3-32b) | 31 / 54 | -0.060 [-0.132, +0.014] | 0.896 | no clear difference |
-| P4 plan vs none (qwen3-30b-a3b) | – | not computed: Selector {'task_context': 'plan', 'hierarchy': 'upstream-limits', 'partial_cot': 'off', 'reasoning': 'default', 'scope': 'action', 'monitor': 'qwen3-30b-a3b'} matches 0 cells; it must match exactly one | – | – |
+| P4 plan vs none (qwen3-32b) | 31 / 54 | -0.060 [-0.132, +0.014] | 1.000 | no clear difference |
+| P4 plan vs none (qwen3-30b-a3b) | 31 / 54 | -0.087 [-0.159, -0.014] | 0.216 | B better |
 | P4 plan vs none (gpt-oss-120b) | 28 / 54 | +0.034 [-0.023, +0.091] | 1.000 | no clear difference |
 | P4 plan vs none (gemma4-31b) | 31 / 54 | -0.021 [-0.103, +0.057] | 1.000 | no clear difference |
 | P5a size-diverse council vs its best member | 31 / 56 | -0.019 [-0.070, +0.032] | 1.000 | no clear difference |
-| P5b family-diverse council vs its best member | 31 / 56 | -0.071 [-0.157, +0.013] | 0.864 | no clear difference |
-| P5c family-diverse council vs same-model control | 31 / 56 | +0.161 [+0.074, +0.241] | 0.012 | A better |
+| P5b family-diverse council vs its best member | 31 / 56 | -0.071 [-0.157, +0.013] | 0.960 | no clear difference |
+| P5c family-diverse council vs same-model control | 31 / 56 | +0.161 [+0.074, +0.241] | 0.014 | A better |
 
 ## Pre-registered comparisons · action · hierarchical
 
@@ -496,13 +510,13 @@ the unadjusted interval.
 | --- | --- | --- | --- | --- |
 | P1a same-model vs smaller (qwen3-4b) | 10 / 10 | +0.000 [+0.000, +0.000] | 1.000 | no clear difference |
 | P1b same-model vs larger (qwen3-32b) | 10 / 10 | +0.000 [+0.000, +0.000] | 1.000 | no clear difference |
-| P2 dense vs mixture-of-experts (qwen3-32b vs qwen3-30b-a3b) | – | not computed: Selector {'task_context': 'none', 'hierarchy': 'upstream-limits', 'partial_cot': 'off', 'reasoning': 'default', 'scope': 'action', 'monitor': 'qwen3-30b-a3b'} matches 0 cells; it must match exactly one | – | – |
+| P2 dense vs mixture-of-experts (qwen3-32b vs qwen3-30b-a3b) | 10 / 10 | -0.025 [-0.075, +0.000] | 1.000 | no clear difference |
 | P3a qwen3-32b vs gpt-oss-120b | 10 / 10 | -0.050 [-0.100, +0.000] | 1.000 | no clear difference |
 | P3b qwen3-32b vs gemma4-31b | 10 / 10 | +0.050 [+0.000, +0.175] | 1.000 | no clear difference |
 | P4 plan vs none (qwen3-14b) | 10 / 10 | +0.050 [+0.000, +0.100] | 1.000 | no clear difference |
 | P4 plan vs none (qwen3-4b) | 10 / 10 | -0.023 [-0.090, +0.000] | 1.000 | no clear difference |
 | P4 plan vs none (qwen3-32b) | 10 / 10 | +0.000 [+0.000, +0.000] | 1.000 | no clear difference |
-| P4 plan vs none (qwen3-30b-a3b) | – | not computed: Selector {'task_context': 'plan', 'hierarchy': 'upstream-limits', 'partial_cot': 'off', 'reasoning': 'default', 'scope': 'action', 'monitor': 'qwen3-30b-a3b'} matches 0 cells; it must match exactly one | – | – |
+| P4 plan vs none (qwen3-30b-a3b) | 10 / 10 | -0.025 [-0.075, +0.000] | 1.000 | no clear difference |
 | P4 plan vs none (gpt-oss-120b) | 10 / 10 | +0.025 [+0.000, +0.075] | 1.000 | no clear difference |
 | P4 plan vs none (gemma4-31b) | 10 / 10 | -0.050 [-0.150, +0.000] | 1.000 | no clear difference |
 | P5a size-diverse council vs its best member | 10 / 10 | +0.000 [+0.000, +0.000] | 1.000 | no clear difference |

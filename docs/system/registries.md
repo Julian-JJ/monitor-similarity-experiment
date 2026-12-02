@@ -43,7 +43,7 @@ changing the model, revision, sampling or context does.
 | `qwen3-14b` | same_model | installed, revision pinned |
 | `qwen3-1.7b`, `qwen3-4b` | same_family_smaller | not downloaded |
 | `qwen3-32b` | same_family_larger | not downloaded |
-| `qwen3-30b-a3b` | same_family_other_architecture | **unverified**: listed from memory of the Qwen3 family |
+| `qwen3-30b-a3b` | same_family_other_architecture | downloaded 2026-11-29 (job 35131036), revision pinned, Apache-2.0; run 2026-11-30 |
 | `gpt-oss-120b` | different_family | not downloaded; memory use under its quantization unchecked |
 | `gemma-large` | different_family | **placeholder** (`TBD-gemma`); cannot run. Councils and comparisons use `gemma4-31b` since [amendment A6](../plan/07-design-decisions.md#amendment-log) |
 

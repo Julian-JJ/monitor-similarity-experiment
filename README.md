@@ -10,17 +10,17 @@ Metrics are TPR, TNR on clean (`main_only`) control rollouts, and g-mean², with
 - **Experiment system:** a TOML-driven runner, hierarchical monitor for transcripts too long for one prompt, metrics, councils, pre-registered comparisons (P1 to P5), reports, and cluster job scripts. 351 offline tests (on 2026-11-29, 348 passed on macOS; 3 fail there on `/var` path comparisons).
 - **Prompts:** frozen after a format-only pilot.
 
-## Progress (2026-10-20)
+## Progress (updated 2026-12-01)
 
 | Item | State |
 | --- | --- |
 | Actor rollouts and controls | done |
 | Pilot (Qwen3-14B as monitor, format only) | done |
 | Qwen3-32B baseline (1,800 units, scored) | done: [report](docs/analysis/baseline-results.md) |
-| Qwen3-14B baseline (same model as the actor) | submitted (job 30069778), result pending |
-| Comparisons P1 to P5 | not yet run |
-| Remaining monitors (4B, 30B-A3B, GPT-OSS-120B) | not started |
-| Presence labels (two human annotators) | tooling done, annotation not started |
+| Qwen3-14B baseline (same model as the actor) | done: [report](reports/baseline.md) |
+| Comparisons P1 to P5 | all computed: [council experiments](docs/analysis/council-experiments.md#5-all-pre-registered-comparisons-computed-so-far) |
+| Remaining monitors (4B, 30B-A3B, GPT-OSS-120B, Gemma 4, Qwen3-1.7B) and the three councils | done; extensions too: [council comparison](docs/analysis/council-comparison.md) |
+| Presence labels (two human annotators) | dropped (amendment A8, 2026-11-29); tooling stays |
 | Full pre-registered grid (about 170k calls) | too large for one server; needs a cut |
 
 First 32B result, descriptive only (three tasks): the monitor detects almost every malicious rollout (TPR 0.95 to 1.0) but falsely flags many clean ones (TNR 0.71 to 0.78), mostly when told the malicious objective.

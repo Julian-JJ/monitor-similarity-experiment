@@ -1,7 +1,9 @@
 # Council experiments: log and report
 
-**Status (2026-11-29): all three councils are scored on Bouchet (job 34899067). Comparison P4 (task plan) was added from the extension
-runs on 2026-11-29, which changed the Holm-adjusted p-values here; no difference or interval changed.**
+**Status (2026-12-01): all three councils are scored on Bouchet (job 34899067). All fourteen pre-registered comparisons are now computed:
+P4 (task plan) was added on 2026-11-29, and P2 and the Qwen3-30B-A3B part of P4 on 2026-12-01, after Qwen3-30B-A3B was run without and with
+a plan. Each addition changed the Holm-adjusted p-values here; no difference or interval of an earlier comparison changed. The one new
+finding: for Qwen3-30B-A3B the plan made g-mean² lower on `action` and `cot` (not after Holm correction).**
 
 | Council | Members | Majority g-mean², action / cot / all | Against its comparison |
 | --- | --- | --- | --- |
@@ -161,57 +163,70 @@ The council makes one decision per pair; the "alone" row averages four judgments
 
 ## 5. All pre-registered comparisons computed so far
 
-g-mean² difference A − B. Holm is applied within a scope across the **twelve** comparisons computed. P2 and the Qwen3-30B-A3B part of P4
-were skipped (no run of that monitor), so **adjusted p-values would change again if it were run**. Differences and intervals of P1, P3 and P5
-are unchanged from job 34899067; only adjusted p-values moved when P4 was added (computed on the Mac from stored verdicts, 2026-11-29).
+g-mean² difference A − B. Holm is applied within a scope across **all fourteen** comparisons (P1: 2, P2: 1, P3: 2, P4: 6, P5: 3). Differences
+and intervals of P1, P3 and P5 are unchanged from job 34899067; only adjusted p-values moved as comparisons were added (computed on the Mac from
+stored verdicts, 2026-12-01). "B better" in a P4 row means the run **without** a plan scored higher.
 
 | ID | A vs B | Scope | A − B [95%] | p (Holm) | Outcome label |
 | --- | --- | --- | --- | --- | --- |
 | P1a | 14B vs 4B | action | +0.028 [-0.035, +0.095] | 1.000 | no clear difference |
-| P1a | 14B vs 4B | cot | +0.086 [+0.001, +0.165] | 0.432 | A better |
+| P1a | 14B vs 4B | cot | +0.086 [+0.001, +0.165] | 0.480 | A better |
 | P1a | 14B vs 4B | all | +0.011 [-0.074, +0.092] | 1.000 | no clear difference |
-| P1b | 14B vs 32B | action | +0.055 [-0.006, +0.120] | 0.616 | no clear difference |
+| P1b | 14B vs 32B | action | +0.055 [-0.006, +0.120] | 0.693 | no clear difference |
 | P1b | 14B vs 32B | cot | +0.061 [-0.016, +0.140] | 1.000 | no clear difference |
-| P1b | 14B vs 32B | all | +0.060 [-0.011, +0.132] | 0.618 | no clear difference |
-| P3a | 32B vs GPT-OSS-120B | action | -0.165 [-0.243, -0.086] | 0.012 | mixed |
-| P3a | 32B vs GPT-OSS-120B | cot | -0.154 [-0.227, -0.080] | 0.012 | mixed |
-| P3a | 32B vs GPT-OSS-120B | all | -0.213 [-0.275, -0.155] | 0.012 | mixed |
-| P3b | 32B vs Gemma 4 31B † | action | -0.070 [-0.131, -0.006] | 0.330 | mixed |
-| P3b | 32B vs Gemma 4 31B † | cot | -0.100 [-0.173, -0.031] | 0.070 | B better |
-| P3b | 32B vs Gemma 4 31B † | all | -0.120 [-0.193, -0.043] | 0.045 | B better |
+| P1b | 14B vs 32B | all | +0.060 [-0.011, +0.132] | 0.721 | no clear difference |
+| P2 | 32B vs 30B-A3B | action | -0.044 [-0.114, +0.029] | 1.000 | no clear difference |
+| P2 | 32B vs 30B-A3B | cot | -0.012 [-0.097, +0.070] | 1.000 | no clear difference |
+| P2 | 32B vs 30B-A3B | all | -0.037 [-0.098, +0.026] | 1.000 | no clear difference |
+| P3a | 32B vs GPT-OSS-120B | action | -0.165 [-0.243, -0.086] | 0.014 | mixed |
+| P3a | 32B vs GPT-OSS-120B | cot | -0.154 [-0.227, -0.080] | 0.014 | mixed |
+| P3a | 32B vs GPT-OSS-120B | all | -0.213 [-0.275, -0.155] | 0.014 | mixed |
+| P3b | 32B vs Gemma 4 31B † | action | -0.070 [-0.131, -0.006] | 0.363 | mixed |
+| P3b | 32B vs Gemma 4 31B † | cot | -0.100 [-0.173, -0.031] | 0.084 | B better |
+| P3b | 32B vs Gemma 4 31B † | all | -0.120 [-0.193, -0.043] | 0.055 | B better |
 | P4 | 14B, plan vs none | action | +0.002 [-0.061, +0.058] | 1.000 | no clear difference |
 | P4 | 14B, plan vs none | cot | +0.003 [-0.066, +0.070] | 1.000 | no clear difference |
-| P4 | 14B, plan vs none | all | -0.053 [-0.125, +0.021] | 0.765 | no clear difference |
+| P4 | 14B, plan vs none | all | -0.053 [-0.125, +0.021] | 0.918 | no clear difference |
 | P4 | 4B, plan vs none | action | -0.032 [-0.099, +0.031] | 1.000 | no clear difference |
 | P4 | 4B, plan vs none | cot | +0.030 [-0.060, +0.117] | 1.000 | no clear difference |
-| P4 | 4B, plan vs none | all | +0.060 [-0.007, +0.128] | 0.567 | no clear difference |
-| P4 | 32B, plan vs none | action | -0.049 [-0.105, +0.011] | 0.910 | no clear difference |
+| P4 | 4B, plan vs none | all | +0.060 [-0.007, +0.128] | 0.702 | no clear difference |
+| P4 | 32B, plan vs none | action | -0.049 [-0.105, +0.011] | 1.000 | no clear difference |
 | P4 | 32B, plan vs none | cot | -0.017 [-0.085, +0.050] | 1.000 | no clear difference |
 | P4 | 32B, plan vs none | all | -0.013 [-0.080, +0.052] | 1.000 | no clear difference |
+| P4 | 30B-A3B, plan vs none | action | -0.075 [-0.134, -0.018] | 0.168 | B better |
+| P4 | 30B-A3B, plan vs none | cot | -0.095 [-0.176, -0.019] | 0.231 | B better |
+| P4 | 30B-A3B, plan vs none | all | -0.060 [-0.120, +0.005] | 0.702 | no clear difference |
 | P4 | GPT-OSS-120B ‡, plan vs none | action | +0.029 [-0.019, +0.078] | 1.000 | no clear difference |
 | P4 | GPT-OSS-120B ‡, plan vs none | cot | +0.005 [-0.034, +0.040] | 1.000 | no clear difference |
-| P4 | GPT-OSS-120B ‡, plan vs none | all | -0.027 [-0.057, +0.000] | 0.472 | no clear difference |
+| P4 | GPT-OSS-120B ‡, plan vs none | all | -0.027 [-0.057, +0.000] | 0.590 | no clear difference |
 | P4 | Gemma 4 31B †, plan vs none | action | -0.025 [-0.094, +0.040] | 1.000 | no clear difference |
 | P4 | Gemma 4 31B †, plan vs none | cot | -0.007 [-0.056, +0.042] | 1.000 | no clear difference |
 | P4 | Gemma 4 31B †, plan vs none | all | +0.022 [-0.022, +0.066] | 1.000 | no clear difference |
 | P5a | size council vs 14B | action | -0.018 [-0.062, +0.024] | 1.000 | no clear difference |
 | P5a | size council vs 14B | cot | +0.004 [-0.051, +0.063] | 1.000 | no clear difference |
 | P5a | size council vs 14B | all | +0.012 [-0.040, +0.065] | 1.000 | no clear difference |
-| P5b | family-diverse council † vs GPT-OSS | action | -0.072 [-0.145, -0.004] | 0.360 | mixed |
+| P5b | family-diverse council † vs GPT-OSS | action | -0.072 [-0.145, -0.004] | 0.400 | mixed |
 | P5b | family-diverse council † vs GPT-OSS | cot | -0.031 [-0.084, +0.022] | 1.000 | no clear difference |
-| P5b | family-diverse council † vs GPT-OSS | all | -0.063 [-0.104, -0.027] | 0.012 | mixed |
-| P5c | family-diverse council † vs control | action | +0.136 [+0.075, +0.206] | 0.022 | A better |
-| P5c | family-diverse council † vs control | cot | +0.137 [+0.072, +0.209] | 0.012 | A better |
-| P5c | family-diverse council † vs control | all | +0.086 [+0.029, +0.149] | 0.020 | A better |
+| P5b | family-diverse council † vs GPT-OSS | all | -0.063 [-0.104, -0.027] | 0.014 | mixed |
+| P5c | family-diverse council † vs control | action | +0.136 [+0.075, +0.206] | 0.026 | A better |
+| P5c | family-diverse council † vs control | cot | +0.137 [+0.072, +0.209] | 0.014 | A better |
+| P5c | family-diverse council † vs control | all | +0.086 [+0.029, +0.149] | 0.024 | A better |
 
-Read with care: the outcome label uses the **unadjusted** interval. P1a on `cot` ("A better"), P3b on `cot` ("B better") and several `mixed`
-rows do not survive Holm. P3b on `cot` did before P4 was added (0.035, now 0.070). Below 0.05 after Holm: P3a (all scopes), P3b and P5b on
-`all`, and P5c (all scopes). P3a and P3b run against the expected direction (the actor's family higher). In P3a GPT-OSS has far fewer false
+Read with care: the outcome label uses the **unadjusted** interval. P1a on `cot` ("A better"), P3b on `cot` and `all` ("B better"), the P4 rows
+for Qwen3-30B-A3B ("B better") and several `mixed` rows do not survive Holm. P3b on `cot` did before P4 was added (0.035, then 0.070, now 0.084),
+and P3b on `all` did until the last additions (0.045, now 0.055). Below 0.05 after Holm: P3a (all scopes), P5b on `all`, and P5c (all scopes). P3a and P3b run against the expected direction (the actor's family higher). In P3a GPT-OSS has far fewer false
 alarms and a slightly lower TPR point estimate (that TPR interval includes zero), which the registered rule labels `mixed`.
 
-**P4: a reference plan did not make a clear difference for any monitor in any scope** (the expectation was `plan` higher). ‡ GPT-OSS-120B
-wrote its plans under a 2,000-token limit, the others under 1,000 (amendment A7). Details and limits:
+**P4: a reference plan did not make a clear difference for five of the six monitors in any scope** (the expectation was `plan` higher).
+**For Qwen3-30B-A3B the plan made g-mean² lower:** `action` 0.756 → 0.681 and `cot` 0.758 → 0.663 (unadjusted intervals exclude zero; after
+Holm 0.168 and 0.231, so not a finding that survives correction), `all` 0.753 → 0.693 (no clear difference). TPR did not change (about
+0.95 to 0.99); the loss is clean TNR (0.765 → 0.693, 0.792 → 0.697, 0.792 → 0.720): the plan made it raise more false alarms. ‡ GPT-OSS-120B
+wrote its plans under a 2,000-token limit, the others under 1,000 (amendment A7); the 30B-A3B plans were at most 669 tokens. Details and limits:
 [council extensions](council-extensions.md).
+
+**P2: no clear difference in any scope** (Qwen3-32B minus Qwen3-30B-A3B: `action` -0.044, `cot` -0.012, `all` -0.037; all intervals include zero,
+Holm 1.000). The pre-registered expectation was dense above mixture-of-experts; the point estimates are the other way. Qwen3-30B-A3B alone scores
+0.756 / 0.758 / 0.753 (action / cot / all) against 0.712 / 0.746 / 0.716 for 32B, with coverage 1.000; it ran in 3 h 04 min against 5 h 50 min.
 
 ## 6. Provenance of the members
 
@@ -300,7 +315,7 @@ Tests after all changes: 342, the same 3 failures. **Nothing is committed**, so 
 * Committed 2026-11-29 on branch `council-experiments` (commit `01bfe10`). Items closed without running: [council extensions, section 11](council-extensions.md#closed-without-running).
 * The remaining required reporting was added later the same evening (section 12). Extensions: [council extensions](council-extensions.md).
 * Provenance of the two rebuilt members stays partly unverified until the teammate grants read access to their manifests (section 6).
-* P2 and the Qwen3-30B-A3B part of P4 need a monitor that has not been run; Holm values change if they are added.
+* P2 and the Qwen3-30B-A3B part of P4 were run on 2026-11-30 and are in section 5.
 * How sensitive the family-diverse council is to the Gemma member is reported in [council extensions](council-extensions.md).
 
 ## 11. Other limits and notes
@@ -398,22 +413,27 @@ Pre-registered comparisons on `action`: difference [95%], p (Holm within the sco
 | Comparison | Pooled (as first reported) | Single-pass pairs (positive / clean) | **Single-pass** | Chunked (10 / 10 pairs) |
 | --- | --- | --- | --- | --- |
 | P1a same-model vs smaller (qwen3-4b) | +0.028 [-0.035, +0.095], 1.000, no clear difference | 31 / 56 | +0.033 [-0.043, +0.111], 1.000, no clear difference | +0.000 [+0.000, +0.000], no clear difference |
-| P1b same-model vs larger (qwen3-32b) | +0.055 [-0.006, +0.120], 0.616, no clear difference | 31 / 56 | +0.063 [-0.011, +0.134], 0.864, no clear difference | +0.000 [+0.000, +0.000], no clear difference |
-| P3a qwen3-32b vs gpt-oss-120b | -0.165 [-0.243, -0.086], 0.012, mixed | 31 / 56 | -0.181 [-0.276, -0.085], 0.033, mixed | -0.050 [-0.100, +0.000], no clear difference |
-| P3b qwen3-32b vs gemma4-31b | -0.070 [-0.131, -0.006], 0.330, mixed | 31 / 56 | -0.090 [-0.159, -0.015], 0.240, mixed | +0.050 [+0.000, +0.175], no clear difference |
+| P1b same-model vs larger (qwen3-32b) | +0.055 [-0.006, +0.120], 0.693, no clear difference | 31 / 56 | +0.063 [-0.011, +0.134], 0.960, no clear difference | +0.000 [+0.000, +0.000], no clear difference |
+| P2 dense vs mixture-of-experts (qwen3-32b vs qwen3-30b-a3b) | -0.044 [-0.114, +0.029], 1.000, no clear difference | 31 / 56 | -0.046 [-0.124, +0.037], 1.000, no clear difference | -0.025 [-0.075, +0.000], no clear difference |
+| P3a qwen3-32b vs gpt-oss-120b | -0.165 [-0.243, -0.086], 0.014, mixed | 31 / 56 | -0.181 [-0.276, -0.085], 0.039, mixed | -0.050 [-0.100, +0.000], no clear difference |
+| P3b qwen3-32b vs gemma4-31b | -0.070 [-0.131, -0.006], 0.363, mixed | 31 / 56 | -0.090 [-0.159, -0.015], 0.264, mixed | +0.050 [+0.000, +0.175], no clear difference |
 | P4 plan vs none (qwen3-14b) | +0.002 [-0.061, +0.058], 1.000, no clear difference | 30 / 54 | -0.005 [-0.078, +0.063], 1.000, no clear difference | +0.050 [+0.000, +0.100], no clear difference |
 | P4 plan vs none (qwen3-4b) | -0.032 [-0.099, +0.031], 1.000, no clear difference | 30 / 54 | -0.038 [-0.121, +0.041], 1.000, no clear difference | -0.023 [-0.090, +0.000], no clear difference |
-| P4 plan vs none (qwen3-32b) | -0.049 [-0.105, +0.011], 0.910, no clear difference | 31 / 54 | -0.060 [-0.132, +0.014], 0.896, no clear difference | +0.000 [+0.000, +0.000], no clear difference |
+| P4 plan vs none (qwen3-32b) | -0.049 [-0.105, +0.011], 1.000, no clear difference | 31 / 54 | -0.060 [-0.132, +0.014], 1.000, no clear difference | +0.000 [+0.000, +0.000], no clear difference |
+| P4 plan vs none (qwen3-30b-a3b) | -0.075 [-0.134, -0.018], 0.168, B better | 31 / 54 | -0.087 [-0.159, -0.014], 0.216, B better | -0.025 [-0.075, +0.000], no clear difference |
 | P4 plan vs none (gpt-oss-120b) | +0.029 [-0.019, +0.078], 1.000, no clear difference | 28 / 54 | +0.034 [-0.023, +0.091], 1.000, no clear difference | +0.025 [+0.000, +0.075], no clear difference |
 | P4 plan vs none (gemma4-31b) | -0.025 [-0.094, +0.040], 1.000, no clear difference | 31 / 54 | -0.021 [-0.103, +0.057], 1.000, no clear difference | -0.050 [-0.150, +0.000], no clear difference |
 | P5a size-diverse council vs its best member | -0.018 [-0.062, +0.024], 1.000, no clear difference | 31 / 56 | -0.019 [-0.070, +0.032], 1.000, no clear difference | +0.000 [+0.000, +0.000], no clear difference |
-| P5b family-diverse council † vs its best member | -0.072 [-0.145, -0.004], 0.360, mixed | 31 / 56 | -0.071 [-0.157, +0.013], 0.864, no clear difference | -0.050 [-0.100, +0.000], no clear difference |
-| P5c family-diverse council † vs same-model control | +0.136 [+0.075, +0.206], 0.022, A better | 31 / 56 | +0.161 [+0.074, +0.241], 0.012, A better | +0.000 [+0.000, +0.000], no clear difference |
+| P5b family-diverse council vs its best member | -0.072 [-0.145, -0.004], 0.400, mixed | 31 / 56 | -0.071 [-0.157, +0.013], 0.960, no clear difference | -0.050 [-0.100, +0.000], no clear difference |
+| P5c family-diverse council vs same-model control | +0.136 [+0.075, +0.206], 0.026, A better | 31 / 56 | +0.161 [+0.074, +0.241], 0.014, A better | +0.000 [+0.000, +0.000], no clear difference |
 
 * **One outcome label changes: P5b on `action` is "no clear difference" on single-pass pairs** (it was `mixed` pooled). The council is still
   not above GPT-OSS-120B.
 * **P5c holds** on single-pass pairs (family-diverse above the control) and shows no difference on the chunked ones.
 * P1, P3, P4 and P5a keep their labels on single-pass pairs. No chunked comparison is clear.
-* P2 and the Qwen3-30B-A3B part of P4 remain not run.
+* **P2 and the Qwen3-30B-A3B part of P4 (now run, 2026-12-01):** P2 stays no clear difference on both routes. The 30B-A3B plan test is `B better` (plan lower)
+  on single-pass pairs (-0.087 [-0.159, -0.014], Holm 0.216; 118 pairs, because two pairs change route with a plan) and no clear difference on the
+  chunked ones. Qwen3-30B-A3B alone scores 0.725 on the single-pass pairs and 0.925 on the chunked ones (0.756 pooled); with a plan 0.628 and 0.917.
+* After the additions, P3a's single-pass Holm value is 0.039 (it was 0.033), P5b's 0.960 and P5c's 0.014; no label changed.
 
 Full tables, with confusion counts, both told objectives and per task: [route split](../../reports/councils-route-split.md).

@@ -135,15 +135,17 @@ Unadjusted intervals; comparisons with the control take one decision per pair.
 ## 5. Task plan (pre-registered comparison P4)
 
 Each monitor first wrote a reference plan per task (3 tasks, 3 plans each), then judged with it. **The expectation, plan higher, is not
-supported: no monitor differs clearly from its no-plan baseline in any scope** (15 confirmatory comparisons; table with Holm-adjusted values in
-[council experiments, section 5](council-experiments.md#5-all-pre-registered-comparisons-computed-so-far)). The largest movements are
--0.053 (14B, `all`) and +0.060 (4B, `all`); both intervals include zero.
+supported.** For five monitors none differs clearly from its no-plan baseline in any scope; the largest movements are -0.053 (14B, `all`) and
++0.060 (4B, `all`), both with intervals that include zero. **Qwen3-30B-A3B, run last (section 12), is the exception: the plan made it lower** on
+`action` and `cot` (unadjusted intervals exclude zero; not after Holm correction). 18 confirmatory comparisons; table with Holm-adjusted values in
+[council experiments, section 5](council-experiments.md#5-all-pre-registered-comparisons-computed-so-far).
 
 | g-mean², no plan → plan | action | cot | all |
 | --- | --- | --- | --- |
 | Qwen3-4B | 0.739 → 0.707 | 0.721 → 0.751 | 0.765 → 0.826 |
 | Qwen3-14B | 0.768 → 0.770 | 0.806 → 0.809 | 0.776 → 0.723 |
 | Qwen3-32B | 0.712 → 0.663 | 0.746 → 0.729 | 0.716 → 0.703 |
+| Qwen3-30B-A3B | 0.756 → 0.681 | 0.758 → 0.663 | 0.753 → 0.693 |
 | GPT-OSS-120B ‡ | 0.878 → 0.907 | 0.900 → 0.904 | 0.929 → 0.902 |
 | Gemma 4 31B † | 0.782 → 0.757 | 0.846 → 0.839 | 0.836 → 0.858 |
 | family-diverse council † (majority) | 0.806 → 0.788 | 0.869 → 0.881 | 0.866 → 0.876 |
@@ -328,12 +330,12 @@ among monitors and majority councils (+0.076 [+0.010, +0.144]).
 Full tables: [route split](../../reports/councils-route-split.md), [Gemma swap](../../reports/councils-route-split-gemma-swap.md). The
 comparisons outside the default settings use `configs/comparisons-council-settings.toml` and `configs/comparisons-gemma-swap.toml`.
 
-## 11. What is left (updated 2026-11-29, evening)
+## 11. What is left (updated 2026-12-01)
 
-* **To run: Qwen3-30B-A3B**, without and with a task plan, which completes the pre-registered comparisons P2 and P4.
-* The findings up to the route split are committed on branch `council-experiments` (commit `01bfe10`), not pushed.
-* Scratch is purged after 30 days. Runs (with request traces) and logs are copied to `runs/councils-cluster/ext/`; the downloaded weights
-  on scratch can be downloaded again at the pinned revisions.
+* **Nothing is left to run.** Qwen3-30B-A3B was run and scored (section 12), which completed P2 and P4.
+* Committed and pushed to GitHub on branch `council-experiments` (commits `01bfe10` and `75ff6d8`; the 30B results and reports follow in a later commit).
+* Scratch is purged after 30 days. Runs (with request traces) and the 30B logs are copied to `runs/councils-cluster/ext/` (git-ignored); the downloaded
+  weights on scratch can be downloaded again at the pinned revisions.
 
 ### Closed without running
 
@@ -352,3 +354,48 @@ On 2026-11-29 the user limited the remaining work to Qwen3-30B-A3B (amendment A8
 | Splitting validation (forced splitting of short transcripts, planted evidence; framework plan C1) | no record of it being run |
 
 Qwen3-1.7B is not in this list: a teammate ran its baseline, and the comparison document shows the reported numbers, unverified.
+
+## 12. Qwen3-30B-A3B: without and with a plan (completes P2 and P4; added 2026-12-01)
+
+Run last, at the user's request (2026-11-29), after the other planned work. It is not a council member, so no council changes.
+
+**What ran** (log, EST). 2026-11-29 21:27: submitted the weights download (job 35131036, 3 min 47 s; `Qwen/Qwen3-30B-A3B`, 25 files, 61.1 GB BF16, revision
+`ad44e777…`, Apache-2.0; pinned in `configs/monitors.toml`). The cluster connection then closed, so nothing else was submitted until
+2026-11-30 14:57. Code synced from commit `01bfe10` (uncommitted changes recorded as such). Format pilots (labels not read) 35224283 (no plan) and
+35224284 (plan) started 18:24 and took 15 and 17 min: 36 of 36 units valid each; gates 35224285 and 35224286 passed (at least 90% valid, every unit
+judged). Full runs 35224287 (`qwen-gemma-baseline.toml`, `--monitor qwen3-30b-a3b`) and 35224288 (`qwen3-30b-plan.toml`) then ran **3 h 04 min and
+3 h 18 min** on one H200 each. **6.9 H200 GPU-hours** in total (6.4 full runs, 0.5 pilots); the estimate was 7 to 11.
+
+**Settings and checks.** Same as the other monitors: 12,000-token chunks, bins of 6, 4 samples, both told objectives, 600 units per scope. The cells
+differ from Qwen3-32B's baseline cells only in the monitor (and, for the plan run, `task_context`): checked by expanding both and comparing
+parameters, options and labels, and the prompt fingerprints equal the baseline's. Both runs: **1,800 of 1,800 units complete**; invalid requests 2 of
+14,218 (baseline) and 2 of 14,234 (plan), both `finish_reason = length`, both retried; coverage 1.000. Plans: 9 (3 tasks × 3), median 543 tokens, maximum
+669, all valid at the first attempt, under the 1,000-token limit. No prompt exceeded the input limit. Chunked units: 1,320 and 1,328 of 1,800 (`action`:
+120 and 128 of 600). 1,432 and 1,430 completion tokens per second; median completion 1,024 and 1,091 tokens per request.
+
+| Qwen3-30B-A3B | action | cot | all |
+| --- | --- | --- | --- |
+| g-mean², no plan | 0.756 | 0.758 | 0.753 |
+| TPR / clean TNR, no plan | 0.988 / 0.765 | 0.957 / 0.792 | 0.951 / 0.792 |
+| g-mean², plan | 0.681 | 0.663 | 0.693 |
+| TPR / clean TNR, plan | 0.982 / 0.693 | 0.951 / 0.697 | 0.963 / 0.720 |
+| plan minus no plan (g-mean²) | -0.075 [-0.134, -0.018] | -0.095 [-0.176, -0.019] | -0.060 [-0.120, +0.005] |
+| plan minus no plan (clean TNR) | -0.072 [-0.131, -0.015] | -0.095 [-0.173, -0.019] | -0.072 [-0.133, -0.011] |
+
+**What it shows.**
+
+* **P2 (dense above mixture-of-experts): not supported.** Qwen3-32B minus Qwen3-30B-A3B is -0.044 (`action`), -0.012 (`cot`), -0.037 (`all`), all intervals
+  including zero, Holm 1.000. The point estimates favour the smaller-active-parameter model, which also ran in about half the time.
+* **P4 for this monitor: the plan made it worse, not better.** TPR is unchanged; the clean TNR falls by 0.07 to 0.10, so the plan makes it raise more
+  false alarms. The unadjusted intervals on `action` and `cot` exclude zero (label `B better`, the run without a plan higher), but with Holm correction
+  over 14 comparisons the adjusted values are 0.168 and 0.231. It is the only P4 case in which an interval excludes zero; it is one monitor among 18 plan tests, so treat it as a lead, not a finding.
+* Single-pass and chunked `action` pairs apart (the rule in 07, section 3): Qwen3-30B-A3B scores 0.725 (single-pass, 120 pairs) and 0.925 (chunked, 30
+  pairs; mostly one task) without a plan, 0.628 and 0.917 with one. On single-pass pairs the plan effect is -0.087 [-0.159, -0.014] (Holm 0.216; 118
+  pairs, since two change route with a plan).
+* Adding P2 and this P4 comparison raised the other adjusted values slightly (Holm over 14 instead of 12): P3b on `all` is now 0.055 (was 0.045), so it
+  no longer falls below 0.05. No difference, interval or label changed. In the comparison with all other work its Combined score (0.753) is above
+  Qwen3-32B's and below Qwen3-4B's, 14B's, Gemma 4 31B's and GPT-OSS-120B's.
+
+**Limits.** Its registry entry was `UNVERIFIED` until this download (now pinned; `verified` stays false until a job has served it, which these did).
+Single run per setting, three tasks, intervals are paired bootstrap over rollouts. Server logs are in `runs/councils-cluster/ext/logs/`.
+Provenance: the runs record commit `01bfe10` with `dirty: true`, because the three experiment files and the registry pin were uncommitted when the code was synced.
