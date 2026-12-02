@@ -88,7 +88,7 @@ max_tokens = 16768
 
 [monitors.qwen3-30b-a3b]        # same family, mixture-of-experts
 model_id = "Qwen/Qwen3-30B-A3B"
-revision = "UNPINNED"
+revision = "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39"
 family = "qwen3"
 size_b = 30
 active_b = 3
@@ -101,7 +101,7 @@ output_reserve = 16768
 reasoning_parser = "qwen3"
 thinking = true
 verified = false
-notes = "UNVERIFIED: listed from memory of the Qwen3 family. Confirm it exists and its license before use."
+notes = "Downloaded 2026-11-29 (job 35131036, 25 files, 61.1 GB BF16) to the account's scratch directory; revision pinned; license Apache-2.0."
 [monitors.qwen3-30b-a3b.sampling]
 temperature = 0.6
 top_p = 0.9

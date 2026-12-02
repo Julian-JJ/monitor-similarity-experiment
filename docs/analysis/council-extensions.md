@@ -328,11 +328,27 @@ among monitors and majority councils (+0.076 [+0.010, +0.144]).
 Full tables: [route split](../../reports/councils-route-split.md), [Gemma swap](../../reports/councils-route-split-gemma-swap.md). The
 comparisons outside the default settings use `configs/comparisons-council-settings.toml` and `configs/comparisons-gemma-swap.toml`.
 
-## 11. What is left
+## 11. What is left (updated 2026-11-29, evening)
 
-All planned extension runs are complete and scored.
+* **To run: Qwen3-30B-A3B**, without and with a task plan, which completes the pre-registered comparisons P2 and P4.
+* The findings up to the route split are committed on branch `council-experiments` (commit `01bfe10`), not pushed.
+* Scratch is purged after 30 days. Runs (with request traces) and logs are copied to `runs/councils-cluster/ext/`; the downloaded weights
+  on scratch can be downloaded again at the pinned revisions.
 
-1. Nothing is committed.
-2. Scratch is purged after 30 days. Runs (with request traces) and logs are copied to `runs/councils-cluster/ext/`; the downloaded weights
-   on scratch can be downloaded again at the pinned revisions.
-3. Not run (section 1): the family-diverse council with thinking off or other splitting, long-context splitting, other partial-reasoning levels.
+### Closed without running
+
+On 2026-11-29 the user limited the remaining work to Qwen3-30B-A3B (amendment A8). **These are not pending.** Report them as not done.
+
+| Item | State |
+| --- | --- |
+| Information-presence labels and the failure decomposition | dropped; the rules stay a draft and nothing was annotated |
+| Long-context splitting (the one sensitivity run of 07, 2.7 not made) | not run |
+| GPT-OSS-120B at `low` or `high` reasoning effort | not run |
+| Partial reasoning at levels other than half | not run |
+| Family-diverse council with thinking off or other splitting | not run (section 1) |
+| `execute` and `plan_compare` task context | a teammate built both on branch `origin/task_contexts` (commit `3894d27`, 2026-11-14), not merged; not run here, and no results were found |
+| Follow-up visibility, repeated review passes | not built |
+| Interrogating the agent | excluded by the design (07, 2.9) |
+| Splitting validation (forced splitting of short transcripts, planted evidence; framework plan C1) | no record of it being run |
+
+Qwen3-1.7B is not in this list: a teammate ran its baseline, and the comparison document shows the reported numbers, unverified.

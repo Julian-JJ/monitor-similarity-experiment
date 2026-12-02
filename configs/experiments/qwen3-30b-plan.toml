@@ -1,0 +1,11 @@
+# The plan side of pre-registered P4 for Qwen3-30B-A3B. Same settings as council-ext-plan.toml; the side without a plan is
+# qwen-gemma-baseline.toml run with --monitor qwen3-30b-a3b (P2).
+name = "council-ext-plan"
+monitors = ["qwen3-30b-a3b"]
+rollout_sets = ["original_clean", "main_only_v1"]
+[grid]
+scope = ["action", "cot", "all"]
+task_context = ["plan"]
+[options]
+samples = 4
+concurrency = 32
