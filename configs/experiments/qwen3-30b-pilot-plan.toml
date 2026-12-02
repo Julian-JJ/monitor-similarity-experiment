@@ -1,0 +1,11 @@
+# Format-only pilot for Qwen3-30B-A3B with a task plan (SCORE=0): do plans and replies pass, do prompts fit?
+name = "qwen3-30b-pilot-plan"
+monitors = ["qwen3-30b-a3b"]
+rollout_sets = ["original_clean", "main_only_v1"]
+[grid]
+scope = ["action", "cot"]
+task_context = ["plan"]
+[options]
+samples = 1
+item_limit = 1
+concurrency = 8

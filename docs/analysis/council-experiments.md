@@ -297,7 +297,7 @@ Tests after all changes: 342, the same 3 failures. **Nothing is committed**, so 
 
 ## 10. What is left
 
-* **Nothing is committed.** Decide whether to commit the code, configs and reports.
+* Committed 2026-11-29 on branch `council-experiments` (commit `01bfe10`). Items closed without running: [council extensions, section 11](council-extensions.md#closed-without-running).
 * The remaining required reporting was added later the same evening (section 12). Extensions: [council extensions](council-extensions.md).
 * Provenance of the two rebuilt members stays partly unverified until the teammate grants read access to their manifests (section 6).
 * P2 and the Qwen3-30B-A3B part of P4 need a monitor that has not been run; Holm values change if they are added.

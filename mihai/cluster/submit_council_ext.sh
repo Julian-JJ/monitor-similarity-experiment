@@ -24,6 +24,7 @@ case "$monitor" in
     gpt-oss-120b) model="/nfs/roberts/scratch/cpsc4880/cpsc4880_as4833/models/gpt-oss-120b"; port=28504 ;;
     gemma4-31b) model="$EXT/models/gemma4-31b"; port=28505
         serving="$TEAM/envs/monitor-vllm-gemma4/bin/python" ;;  # vLLM 0.33.0, as the Gemma baseline
+    qwen3-30b-a3b) model="$EXT/models/qwen3-30b-a3b"; port=28506 ;;
     *) echo "unknown monitor $monitor" >&2; exit 1 ;;
 esac
 spec="configs/experiments/$experiment.toml"
