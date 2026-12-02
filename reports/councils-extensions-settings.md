@@ -1,7 +1,7 @@
 # Council results
 
-Generated 2026-11-29T21:18:23.471893+00:00 by `scripts/score_councils.py` from stored verdicts; no model was called.
-Commit `7627d6d4a48d8b0b6dfc2be31ad846c2977fa5e1` (uncommitted changes: True). Primary rule: **majority**; `any` and `unanimous` are secondary. Intervals are 95%, 2000 bootstrap replicates, seed 0.
+Generated 2026-12-02T01:53:22.851428+00:00 by `scripts/score_councils.py` from stored verdicts; no model was called.
+Commit `75ff6d8a1ebeca05f9a21b21927df13afe2379a4` (uncommitted changes: True). Primary rule: **majority**; `any` and `unanimous` are secondary. Intervals are 95%, 2000 bootstrap replicates, seed 0.
 
 ## Inputs
 
@@ -9,11 +9,13 @@ Commit `7627d6d4a48d8b0b6dfc2be31ad846c2977fa5e1` (uncommitted changes: True). P
 * `runs/councils-cluster/34899067/members/qwen3-4b`: items.jsonl sha256 `6793c3c930e261be`, manifest sha256 `75500d2ca89c206a`
 * `runs/councils-cluster/34899067/members/gemma4-31b`: items.jsonl sha256 `d01cb75079b1cc30`, manifest sha256 `a5ab703b090aaa51`
 * `runs/councils-cluster/council-gpt-oss`: items.jsonl sha256 `9e3759bcc3bdd68d`, manifest sha256 `fb26dbc22e149c76`
+* `runs/councils-cluster/ext/runs/qwen3-30b-a3b/baseline`: items.jsonl sha256 `49825cf33a17b464`, manifest sha256 `d70ebdc2fbcc9b0c`
 * `runs/councils-cluster/ext/runs/qwen3-4b/council-ext-plan`: items.jsonl sha256 `fd797e9d9bad5ddf`, manifest sha256 `3255495150065900`
 * `runs/councils-cluster/ext/runs/qwen3-14b/council-ext-plan`: items.jsonl sha256 `bff3db5690f926ac`, manifest sha256 `2375bc12d597a5c2`
 * `runs/councils-cluster/ext/runs/qwen3-32b/council-ext-plan`: items.jsonl sha256 `a0785a37a359b5c1`, manifest sha256 `f50615ff710dfecc`
 * `runs/councils-cluster/ext/runs/gpt-oss-120b/council-ext-plan`: items.jsonl sha256 `e34f685edbafe840`, manifest sha256 `0743185b152bde43`
 * `runs/councils-cluster/ext/runs/gemma4-31b/council-ext-plan`: items.jsonl sha256 `06ca9f7781cb325a`, manifest sha256 `025e573059effdce`
+* `runs/councils-cluster/ext/runs/qwen3-30b-a3b/council-ext-plan`: items.jsonl sha256 `7eabfb5242bc6002`, manifest sha256 `bd5ef966480f94e9`
 * `runs/councils-cluster/ext/runs/qwen3-4b/council-ext-partial`: items.jsonl sha256 `f39b44a392eb6e16`, manifest sha256 `d30342c017f80ed2`
 * `runs/councils-cluster/ext/runs/qwen3-14b/council-ext-partial`: items.jsonl sha256 `5509c99cce30f951`, manifest sha256 `8fb7f1cdd531b7c1`
 * `runs/councils-cluster/ext/runs/qwen3-32b/council-ext-partial`: items.jsonl sha256 `6471ea4112e58d3b`, manifest sha256 `a2e7ba456523fba5`

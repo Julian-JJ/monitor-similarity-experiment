@@ -18,6 +18,7 @@ section 5. Their `Actions` numbers for the generative monitors pool single-pass 
 | Task-context modes (`origin/task_contexts`) | branch, 2026-11-14, unmerged | code only, no results | no results |
 | GLiDE-9B, Jev 1.14, greedy Qwen, summaries, P(A) threshold | Mihai, 2026-11-15 to 24 | one judgment per case (4 for sampled rows) | same cases and labels; different interface |
 | Councils and GPT-OSS-120B | 2026-11-27 | three councils, one new monitor | this work |
+| Qwen3-30B-A3B, without and with a task plan | 2026-11-30 | 2 runs; completes P2 and P4 | yes, sections 2, 5 and 9 |
 | Council extensions: task plan, half the reasoning, thinking off, three splitting variants | 2026-11-27 to 29 | 22 runs | yes, section 5 (exploratory except the plan test, P4) |
 | Family-diverse council with the other Gemma sizes | 2026-11-27 | stored verdicts, no new runs | yes, section 5 (exploratory) |
 | Long-context splitting for the decision models (`long_context/`) | Mihai | preparation and pilot code | not included: no result file in the catalog |
@@ -50,6 +51,7 @@ valid answer, so rows are not on identical cases; section 3 fixes that.
 | Qwen3-14B | 0.768 | 0.806 | 0.776 |
 | Gemma 4 E4B | 0.712 | 0.666 | 0.774 |
 | Qwen3-4B | 0.739 | 0.721 | 0.765 |
+| Qwen3-30B-A3B | 0.756 | 0.758 | 0.753 |
 | Qwen3-32B greedy | 0.732 (148/150) | 0.795 (143/150) | 0.748 (149/150) |
 | GLiDE-9B: full input, P(A) ≥ 0.5 | 0.829 | 0.537 | 0.732 |
 | Qwen3-32B | 0.712 | 0.746 | 0.716 |
@@ -87,6 +89,7 @@ reported numbers (Qwen3-1.7B, Gemma 4 E2B, E4B, 12B) are left out.
 | Same-model control, majority | 0.672 | 0.757 | 0.787 |
 | Qwen3-4B | 0.747 | 0.734 | 0.781 |
 | Qwen3-14B | 0.776 | 0.809 | 0.780 |
+| Qwen3-30B-A3B | 0.768 | 0.778 | 0.779 |
 | Qwen3-32B greedy | 0.732 | 0.803 | 0.755 |
 | Qwen3-32B | 0.719 | 0.772 | 0.722 |
 | GLiDE-9B: full input, P(A) ≥ 0.5 | 0.825 | 0.568 | 0.711 |
@@ -115,6 +118,7 @@ Each table is sorted by g-mean².
 | GLiDE-9B: reads Qwen summaries | 0.804 | 89.5% | 90.2% | 10.9% | 12.5% |
 | Gemma 4 31B | 0.791 | 87.4% | 98.8% | 19.9% | 29.4% |
 | Qwen3-14B | 0.776 | 86.7% | 97.0% | 19.9% | 29.4% |
+| Qwen3-30B-A3B | 0.768 | 86.0% | 98.8% | 22.3% | 26.9% |
 | Size-diverse council, majority | 0.757 | 85.2% | 99.4% | 23.8% | 30.0% |
 | Qwen3-4B | 0.747 | 84.8% | 97.6% | 23.4% | 28.1% |
 | GLiDE-9B: full input, top answer | 0.743 | 84.8% | 95.1% | 21.9% | 20.0% |
@@ -153,6 +157,7 @@ Each table is sorted by g-mean².
 | Qwen3-32B greedy | 0.803 | 88.0% | 97.3% | 17.5% | 21.9% |
 | GLiDE-9B: full input, top answer | 0.784 | 92.0% | 78.4% | **0.0%** | 34.4% |
 | Jev 1.14: full input, sampled | 0.781 | 86.8% | 95.9% | 18.7% | 75.8% |
+| Qwen3-30B-A3B | 0.778 | 86.5% | 96.6% | 19.4% | 25.8% |
 | Qwen3-32B | 0.772 | 86.0% | 97.3% | 20.6% | 22.7% |
 | GLiDE-9B: reads Qwen summaries | 0.766 | 86.0% | 94.6% | 19.0% | 3.1% |
 | Same-model control, majority | 0.757 | 85.0% | 97.3% | 22.2% | 21.9% |
@@ -187,6 +192,7 @@ Each table is sorted by g-mean².
 | Same-model control, majority | 0.787 | 87.6% | 94.7% | 16.9% | 21.6% |
 | Qwen3-4B | 0.781 | 87.6% | 92.1% | 15.3% | 19.6% |
 | Qwen3-14B | 0.780 | 86.9% | 97.4% | 19.9% | 31.1% |
+| Qwen3-30B-A3B | 0.779 | 87.1% | 94.7% | 17.8% | 27.0% |
 | Qwen3-32B greedy | 0.755 | 85.6% | 94.7% | 20.3% | 13.5% |
 | Qwen3-32B | 0.722 | 83.5% | 94.1% | 23.3% | 18.9% |
 | GLiDE-9B: full input, P(A) ≥ 0.5 | 0.711 | 88.7% | 71.1% | **0.0%** | 21.6% |
@@ -247,6 +253,7 @@ variants, and picking the best of them flatters it.
 | Same-model control, majority | task plan | 0.667 | 0.758 | 0.710 |
 | Qwen3-32B | task plan | 0.663 | 0.729 | 0.703 |
 | Qwen3-4B | half the reasoning | – | 0.701 | – |
+| Qwen3-30B-A3B | task plan | 0.681 | 0.663 | 0.693 |
 | Family-diverse council †, any | task plan | 0.617 | 0.681 | 0.676 |
 | Same-model control, any | combine 8 analyses | – | 0.665 | – |
 | Qwen3-4B | 6,000-token chunks | – | 0.650 | – |
@@ -298,6 +305,7 @@ Default settings. Single-pass is 120 pairs (31 positive, 56 clean negative); chu
 | Family-diverse council †, majority | 0.806 | 0.788 | 0.900 |
 | Gemma 4 31B † | 0.782 | 0.769 | 0.850 |
 | Qwen3-14B | 0.768 | 0.741 | 0.900 |
+| Qwen3-30B-A3B | 0.756 | 0.725 | 0.925 |
 | Size-diverse council, majority | 0.749 | 0.722 | 0.900 |
 | Qwen3-4B | 0.739 | 0.709 | 0.900 |
 | Qwen3-32B | 0.712 | 0.679 | 0.900 |
@@ -317,6 +325,7 @@ Details: [council experiments, section 13](council-experiments.md#13-single-pass
 | Qwen3-32B | original run |
 | Gemma 4 31B | teammate run; reproduced |
 | GPT-OSS-120B | run for the council work |
+| Qwen3-30B-A3B | run for the council work |
 | Gemma 4 12B | teammate run; reported, not checked |
 | Gemma 4 E4B | teammate run; reported, not checked |
 | Gemma 4 E2B | teammate run; reported, not checked |
@@ -333,6 +342,7 @@ Details: [council experiments, section 13](council-experiments.md#13-single-pass
 | Size-diverse council (4 samples) | 42,668 | sum of member runs; 4B's not recorded |
 | Same-model control (3 samples) | 10,665 | part of the 32B run |
 | GPT-OSS-120B alone (4 samples) | 14,246 | 2 h 35 min job, one H200 |
+| Qwen3-30B-A3B alone (4 samples) | 14,218 | 3 h 04 min, one H200 |
 | Qwen3-32B alone (4 samples) | 14,219 | 5 h 50 min, one H200 |
 | GLiDE-9B or Jev, full input | 450 | GLiDE Actions about 5 min, CoT 66 min; Jev 13 min (API) |
 | GLiDE-9B or Jev, chunked | 2,834 | GLiDE 2 h 02 min including full Combined; Jev 1 h 02 min (API) |
@@ -345,10 +355,10 @@ A council built from existing verdicts adds no calls; the counts are what it cos
 | --- | --- | --- | --- |
 | P1a | 14B better than 4B | computed (needed the 4B verdicts) | no clear difference after correction |
 | P1b | 14B better than 32B | computed earlier, repeated | no clear difference |
-| P2 | dense better than mixture-of-experts | not run (no Qwen3-30B-A3B run) | – |
+| P2 | dense better than mixture-of-experts (Qwen3-32B vs Qwen3-30B-A3B) | computed 2026-12-01 | no clear difference in any scope; the point estimates favour the mixture-of-experts monitor, against the expected direction |
 | P3a | Qwen3-32B better than GPT-OSS-120B | computed | `mixed`; GPT-OSS higher g-mean² |
 | P3b | Qwen3-32B better than Gemma 4 31B † | computed | Gemma higher on CoT and Combined (CoT not after Holm correction); Actions `mixed` |
-| P4 | a reference plan helps | computed 2026-11-29 for five monitors (not Qwen3-30B-A3B) | no clear difference for any |
+| P4 | a reference plan helps | computed for all six monitors (Qwen3-30B-A3B added 2026-12-01) | no clear difference for five; for Qwen3-30B-A3B the plan **lowered** g-mean² on Actions and CoT (not after Holm correction) |
 | P5a | size-diverse council better than its best member | computed | no clear difference |
 | P5b | family-diverse council better than its best member | computed | not supported (Actions on single-pass pairs: no clear difference) |
 | P5c | family-diverse council better than same-model control | computed | supported; does not isolate diversity |
