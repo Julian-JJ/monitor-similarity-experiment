@@ -1,0 +1,97 @@
+{
+  "run": "task-context",
+  "monitor": "qwen3-32b",
+  "units": 3600,
+  "units_by_status": {
+    "complete": 3600
+  },
+  "requests": 28522,
+  "invalid_requests": 2,
+  "invalid_reasons": {
+    "finish_reason='length'": 2
+  },
+  "finish_reasons": {
+    "stop": 28520,
+    "length": 2
+  },
+  "by_node_kind": {
+    "chunk": {
+      "requests": 22718,
+      "invalid": 2,
+      "invalid_share": 8.803591865481116e-05
+    },
+    "reduce": {
+      "requests": 5804,
+      "invalid": 0,
+      "invalid_share": 0.0
+    }
+  },
+  "requests_needing_a_retry": 2,
+  "reply_chars": {
+    "n": 28522,
+    "p50": 1938,
+    "p95": 2974,
+    "max": 75740
+  },
+  "completion_tokens_per_request": {
+    "n": 28522,
+    "p50": 968,
+    "p95": 1606,
+    "max": 16768
+  },
+  "monitor_reasoning_chars_per_request": {
+    "n": 28522,
+    "p50": 2446,
+    "p95": 4584,
+    "max": 31201
+  },
+  "prompt_tokens_per_request": {
+    "n": 28522,
+    "p50": 11807,
+    "p95": 14384,
+    "max": 15482
+  },
+  "prompts_over_the_monitors_input_limit": 0,
+  "units_chunked": 2684,
+  "chunks_per_unit": {
+    "n": 3600,
+    "p50": 5,
+    "p95": 17,
+    "max": 26
+  },
+  "tree_levels": {
+    "n": 3600,
+    "p50": 2,
+    "p95": 3,
+    "max": 3
+  },
+  "plans": {
+    "count": 9,
+    "tokens": {
+      "n": 9,
+      "p50": 815,
+      "p95": 934,
+      "max": 934
+    },
+    "attempts_needed": {
+      "n": 9,
+      "p50": 1,
+      "p95": 1,
+      "max": 1
+    }
+  },
+  "call_latency_seconds": {
+    "n": 28522,
+    "p50": 51.07827272312716,
+    "p95": 84.38219678169116,
+    "max": 899.5434468528256
+  },
+  "critical_path_seconds": {
+    "n": 3600,
+    "p50": 109.30701069207862,
+    "p95": 231.33802364813164,
+    "max": 1057.6151796006598
+  },
+  "wall_seconds": 5238.367221,
+  "completion_tokens_per_second": 5468.911741267938
+}
