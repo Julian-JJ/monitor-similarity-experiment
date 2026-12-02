@@ -334,7 +334,7 @@ comparisons outside the default settings use `configs/comparisons-council-settin
 
 * **Nothing is left to run.** Qwen3-30B-A3B was run and scored (section 12), which completed P2 and P4.
 * Committed and pushed to GitHub on branch `council-experiments` (commits `01bfe10` and `75ff6d8`; the 30B results and reports follow in a later commit).
-* Scratch is purged after 30 days. Runs (with request traces) and the 30B logs are copied to `runs/councils-cluster/ext/` (git-ignored); the downloaded
+* Scratch is purged after 30 days. Runs (with request traces) are copied to `runs/councils-cluster/ext/` (git-ignored), and the 30B logs are not yet (section 12); the downloaded
   weights on scratch can be downloaded again at the pinned revisions.
 
 ### Closed without running
@@ -397,5 +397,5 @@ parameters, options and labels, and the prompt fingerprints equal the baseline's
   Qwen3-32B's and below Qwen3-4B's, 14B's, Gemma 4 31B's and GPT-OSS-120B's.
 
 **Limits.** Its registry entry was `UNVERIFIED` until this download (now pinned; `verified` stays false until a job has served it, which these did).
-Single run per setting, three tasks, intervals are paired bootstrap over rollouts. Server logs are in `runs/councils-cluster/ext/logs/`.
+Single run per setting, three tasks, intervals are paired bootstrap over rollouts. **The 30B job and server logs are still only on the cluster** (`$EXT/logs`, matching `*30b*` and `*35224*`; scratch is purged after 30 days, so by about 2026-12-29); they were not copied because the connection closed.
 Provenance: the runs record commit `01bfe10` with `dirty: true`, because the three experiment files and the registry pin were uncommitted when the code was synced.
