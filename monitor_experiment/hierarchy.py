@@ -86,7 +86,14 @@ def tokenizer_counter(path):
     """Exact token counter from a Hugging Face ``tokenizer.json`` (needs ``tokenizers``)."""
     from tokenizers import Tokenizer
     tokenizer = Tokenizer.from_file(str(path))
-    return lambda text: len(tokenizer.encode(text or "", add_special_tokens=False).ids)
+    cache = {}   # counting is pure, and planning re-counts the same text for every told objective and cell
+
+    def count(text):
+        text = text or ""
+        if text not in cache:
+            cache[text] = len(tokenizer.encode(text, add_special_tokens=False).ids)
+        return cache[text]
+    return count
 
 
 # --- reading a saved rollout -------------------------------------------------

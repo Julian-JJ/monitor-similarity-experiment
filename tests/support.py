@@ -62,7 +62,8 @@ def build_collection(root, specs, turns=2, words=5):
 class TempDir:
     def __enter__(self):
         self._d = tempfile.TemporaryDirectory()
-        return Path(self._d.name)
+        # Resolved, so paths compare equal to what shell scripts report (macOS: /var is a link to /private/var).
+        return Path(self._d.name).resolve()
 
     def __exit__(self, *exc):
         self._d.cleanup()

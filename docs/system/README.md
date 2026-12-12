@@ -1,8 +1,9 @@
 # The monitor experiment system: how it works
 
-Status (2026-10-19): **Phase A of [the framework plan](../plan/06-experiment-framework.md) is built and tested offline. Phase B has started on the cluster**: the code is synced, the
-environment verified, the format-only pilot has run (Qwen3-14B as monitor; no labels read) and the prompts are frozen, and the `main_only` control rollouts are being generated.
-No monitorability result exists yet. See [What is built and what is not](#what-is-built-and-what-is-not) and the [cluster runbook](cluster.md).
+Status (2026-12-12): **built, tested offline, and used for every scored run.** The baselines, the other monitors, the three
+councils and their extensions all ran through it on the cluster; results are in [`docs/analysis/`](../analysis/) and the
+[repository README](../../README.md#progress-updated-2026-12-01). See [What is built and what is not](#what-is-built-and-what-is-not)
+for the parts that were planned but not built.
 
 ## What it does
 
@@ -82,10 +83,10 @@ cross-objective negative, own failure), and computes the metrics. The monitor ne
 ## Quickstart (local, no model)
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-analysis.txt
-# data needed: rollouts_original_clean/ and cache/tokenizer/tokenizer.json (see the work log for how they were copied)
+bash scripts/setup.sh                                               # Python 3.11+; makes .venv
+# data needed: rollouts_original_clean/, rollouts_main_only_clean/ and cache/tokenizer/tokenizer.json, copied from the cluster (mihai/README.md)
 .venv/bin/python -B -m unittest discover -s tests                   # 351 tests
-.venv/bin/python -B scripts/run_experiment.py configs/experiments/baseline.toml --dry-run   # price it
+.venv/bin/python -B scripts/run_experiment.py configs/experiments/baseline.toml --dry-run   # price it (several minutes; a line per cell)
 ```
 
 ## Quickstart (with a served monitor, on the cluster)
@@ -112,22 +113,20 @@ python scripts/make_report.py runs/baseline/metrics.json --comparisons compariso
 
 ## What is built and what is not
 
-| Built and tested offline | Not built / not done |
+| Built, tested offline and run on the cluster | Not built, or dropped |
 | --- | --- |
-| data layer, registries, spec and grid, cell IDs | running any monitor model (the client is tested only against a local fake server) |
-| hierarchical monitor, plans, partial CoT | the freeze of the presence rules (their lock is `draft`) |
-| runner with resume, dry run, concurrency | generating the `main_only` control rollouts, and a script to build their manifest |
-| metrics, bootstrap, paired comparisons, Holm | serving other models, downloads, job scripts for monitors |
-| councils from stored verdicts | `execute` and `plan_compare` task contexts, follow-up visibility, `structured` prompt |
-| cost and latency summaries | interrogation (needs the agent; not planned) |
-| report generator | HTML or figures |
-| collection builder, control-run helper, monitor-serving command, label-free pilot summary, job scripts | the pilot and the control generation have been **run on the cluster** (results in the work log); the collection builder has not yet been run on real controls |
-| presence-label rules, annotation tool, agreement and decomposition | human annotation itself; the frozen rules |
+| data layer, registries, spec and grid, cell IDs | `execute` and `plan_compare` task contexts: the code is on the unmerged `task_contexts` branch; its Qwen3-32B results are in `task_context_results/` |
+| hierarchical monitor, plans, partial CoT, reasoning settings | follow-up visibility (`answer`, `cot`, `all`) and the `structured` prompt: reserved axis values, rejected if used |
+| runner with resume, dry run, concurrency; monitor client against vLLM servers | interrogation (needs the agent; not planned) |
+| metrics, bootstrap, paired comparisons, Holm; councils from stored verdicts | HTML reports or figures from the library (charts were made separately) |
+| cost and latency summaries, report generator | information-presence labels: dropped by amendment A8 (2026-11-29); the rules, annotation tool and decomposition remain, untested on real labels, and their lock stays `draft` |
+| collection builder (built `main_only_v1` from the real controls), control-run helper, monitor serving and download, label-free pilot summary, job scripts | the full pre-registered grid (`configs/experiments/preregistered-grid.toml`, about 170k calls) |
 
 ## Testing
 
-`python -B -m unittest discover -s tests` runs 351 tests with no network, GPU or model. On 2026-11-29, 348 passed on macOS; the other 3
-(cluster setup and CUDA toolkit) compare `/var` with `/private/var` paths. Added since 2026-10-20 include tests for council scoring, run
+`python -B -m unittest discover -s tests` runs 351 tests with no network, GPU or model; on 2026-12-12 all passed on Linux with Python 3.12.
+That day, test temporary directories were made resolved paths: macOS links `/var` to `/private/var`, which broke 3 path comparisons in
+the cluster-setup and CUDA-toolkit tests. Tests added since 2026-10-20 cover council scoring, run
 rebuilding, council detail, setting comparisons and the route split. Of the 281 present on 2026-10-20: 38 for the hierarchical monitor, 17 data,
 15 registry and spec, 23 metrics and councils, 10 monitor client (against a real local HTTP server), 5 tool lists, 14 strategies,
 24 runner (end to end with fake monitors of known behavior), 9 comparisons, 6 report, 23 presence, 10 freeze, 6 collection builder (against a real generator cache),

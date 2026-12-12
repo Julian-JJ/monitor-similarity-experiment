@@ -35,6 +35,7 @@ run_experiment.py EXPERIMENT.toml [--dry-run] [--monitor NAME] [--set PATH=VALUE
 ```
 
 * `--dry-run` prices without contacting a model; `--output-json` saves the report; `--report-tokens` sets the assumed size of one chunk analysis.
+  It counts every prompt exactly, so the baseline takes several minutes; progress goes to stderr, one line per cell.
 * `--monitor` runs one monitor of a list. `--base-url` is refused with several monitors, because one server serves one model.
 * `--gpu H200:1 --job-id $SLURM_JOB_ID` record the compute for GPU-hour reporting.
 * `--score` computes `metrics.json` and `metrics.csv` afterwards (needs the rollout files for labels).

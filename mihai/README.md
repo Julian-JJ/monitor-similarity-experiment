@@ -182,9 +182,10 @@ Small results from that local work are tracked in Git under `results/`:
 These are measurements of prompt size and planned model calls. They contain no
 monitor outputs and no raw responses or reasoning.
 
-## Running monitors (built 2026-10-19, not yet run on a model)
+## Running monitors
 
-Actor generation and follow-ups are implemented. The monitor stage is now built and tested **offline**, with fake monitors and a local
+Status (2026-12-12): the monitor stage has run every scored experiment on this cluster (baselines, other monitors, councils and extensions);
+the text below about what is untested dates from 2026-10-19 and is kept for history. The monitor stage is tested offline with fake monitors and a local
 fake server: [the system documentation](../docs/system/README.md) describes it end to end. In short:
 
 1. `scripts/run_experiment.py configs/experiments/NAME.toml` reads the saved manifest and **verifies every checksum**, renders only the permitted

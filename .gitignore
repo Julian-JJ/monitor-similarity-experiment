@@ -20,3 +20,5 @@ archives/
 /runs/
 /presence/
 .sync-commit.json
+
+.DS_Store
