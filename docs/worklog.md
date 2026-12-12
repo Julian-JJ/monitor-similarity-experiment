@@ -593,3 +593,34 @@ The user reopened the connection, pointed to the YCRC job-scheduling tutorial an
     lists sessions whose commit is unrecorded (the three here). 4 new tests (`tests/test_costs.py`): 281 pass.
 110. **Reports and documents updated:** `reports/baseline.md` regenerated with both monitors, compute table and the P1b comparison; `docs/analysis/baseline-results.md` gains part 10 (process, results, comparison, defects, limits) and corrections to parts 1 to 9 (validity totals, the GPU-hours defect, provenance);
     system docs (costs, run-artifacts, report, cluster, cli, README), status tables and test counts updated. Numbers checked against `items.jsonl`, `metrics.csv` and `comparisons.json`. Uncommitted at the time of writing.
+
+## Session 2026-11-27: council experiments
+
+Full log, numbers, provenance and open items: [council experiments](analysis/council-experiments.md).
+
+111. **Asked to run the council experiments on Bouchet with detailed documentation.** First blocked (VPN disconnected), so added `scripts/score_councils.py` and `mihai/cluster/run_councils.sbatch` and scored the same-model control locally.
+112. **After the user opened the SSH connection and delegated the Gemma choice:** amendment A6 (`gemma4-31b`, named after results had been seen), freeze lock rewritten.
+113. **Teammate's manifests are owner-only**, so `scripts/rebuild_run.py` rebuilt the Qwen3-4B and Gemma 31B member runs from readable files, with cell-ID, served-model and metric checks. Job 34898094 failed on a bug in it (fixed); job 34898099 scored `same-model-control` and `size-diverse`.
+114. **P5a:** majority size-diverse council vs Qwen3-14B, -0.018 / +0.004 / +0.012 g-mean² (action / cot / all), no clear difference.
+115. **GPT-OSS-120B** downloaded, pinned and piloted (all 176 replies valid); full run job 34899055 and dependent scoring job 34899067 queued. 342 tests, 3 failures that predate this work (macOS paths).
+116. **Both jobs completed** (GPT-OSS 1,799 / 1,800 units valid). `family-diverse` majority g-mean² 0.806 / 0.869 / 0.866 (action / cot / all).
+117. **P5b:** not above its best member, GPT-OSS alone, in any scope (clearly lower g-mean² on `all`, labelled `mixed`). **P5c:** above the same-model control in all scopes, which does not separate diversity from GPT-OSS's strength. Both include the post-results Gemma choice (A6). Nothing committed.
+
+## Session 2026-11-27 to 29: council extensions
+
+Full log and results: [council extensions](analysis/council-extensions.md).
+
+118. **Reporting finished** for the planned councils (`reports/councils-detail.md`, `scripts/council_detail.py`) and the family council rescored with the other Gemma 4 sizes (job 34909851): with none of them is it clearly above GPT-OSS-120B alone.
+119. **Extensions submitted** from scratch storage (the course's project volume is at its file limit): task plan, half of the reasoning, thinking off, three splitting variants. GPT-OSS-120B's plan pilot exceeded the 1,000-token limit; the user chose 2,000 for that monitor only (amendment A7). A syntax error in the pilot check script was found and fixed before it cancelled any run.
+120. **20 of 22 full runs completed**; the 14B and 32B thinking-off runs timed out, were resubmitted (35091901, 35091902) and completed, so **all 22 runs are complete and scored** (65 H200 GPU-hours with pilots).
+121. **P4:** a reference plan made no clear difference for any monitor in any scope. Adding it raised the Holm-adjusted values (P3b on `cot` no longer below 0.05). Half of the reasoning and the splitting variants lowered no score clearly; thinking off lowered every Qwen monitor's clearly (14B and 32B through false alarms, 4B through misses on `cot`).
+122. Added `scripts/compare_settings.py` (paired differences against the baseline) with tests. Nothing committed.
+123. **A check of the reporting found four gaps; all filled** (stored verdicts only). `action` results had pooled single-pass and chunked verdicts, against the analysis rules: added `scripts/split_by_route.py` with tests ([council experiments, section 13](analysis/council-experiments.md)). On single-pass pairs one confirmatory label changes (P5b on `action`: `mixed` to no clear difference); the 30 chunked pairs are nearly all one task and show almost nothing.
+124. The comparison document now includes the extensions, the Gemma swap and the route split; per-task tables for the splitting variants are in `reports/`; system documentation covers the new scripts and test count. Nothing committed.
+125. **Committed** the findings on branch `council-experiments` (`01bfe10`, not pushed); 351 tests, the same 3 macOS path failures.
+126. **Remaining work limited to Qwen3-30B-A3B** by the user; everything else is recorded as not run (amendment A8). Two corrections to an earlier list of unrun items: a teammate had already run Qwen3-1.7B's baseline, and `execute` and `plan_compare` are built on the unmerged branch `origin/task_contexts`.
+127. Started Qwen3-30B-A3B: submitted its download (job 35131036), added pilot and plan experiment files and the submission entry. The new cells differ from the Qwen3-32B baseline only in the monitor (and, for the plan run, the task context). The cluster connection then closed.
+128. 2026-11-30: download finished (3 min 47 s; revision `ad44e777bcd18fa416d9da3bd8f70d33ebb85d39`, 61.1 GB, Apache-2.0) and was pinned in `configs/monitors.toml`. Synced the code to the scratch framework copy (from `01bfe10`, uncommitted changes) and queued: format pilots 35224283 (no plan) and 35224284 (plan), their gates 35224285 and 35224286, and the full runs 35224287 (`qwen-gemma-baseline`) and 35224288 (`qwen3-30b-plan`), each starting only if its gate passes, 10 h limits.
+129. **Qwen3-30B-A3B finished** (2026-11-30): pilots passed (36 of 36 valid each); full runs 35224287 (no plan, 3 h 04 min) and 35224288 (plan, 3 h 18 min), 1,800 of 1,800 units judged in each, 6.9 H200 GPU-hours with the pilots. Run results copied to `runs/councils-cluster/ext/` (git-ignored); the job and server logs are not yet copied (the connection closed). A macOS privacy setting briefly blocked the terminal from reading the project folder; nothing was lost.
+130. **P2 and the rest of P4 scored** (2026-12-01, stored verdicts, all fourteen comparisons rerun so the Holm correction covers them all). P2: no clear difference in any scope (32B minus 30B-A3B -0.044 / -0.012 / -0.037), the point estimates the other way from the expected direction. P4: for 30B-A3B the plan *lowered* g-mean² on `action` (-0.075) and `cot` (-0.095), through more false alarms; not significant after Holm (0.168, 0.231). Other labels unchanged; P3b on `all` is no longer below 0.05 after Holm (0.055). Reports, the comparison document and the route split regenerated ([extensions, section 12](analysis/council-extensions.md)).
+131. Pushed branch `council-experiments` to GitHub (not merged into `main`).

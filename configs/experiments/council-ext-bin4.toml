@@ -1,0 +1,10 @@
+# Exploratory transcript splitting (docs/plan/07 2.7): 4 analyses combined per call instead of 6. cot only.
+name = "council-ext-bin4"
+monitors = ["qwen3-4b", "qwen3-14b", "qwen3-32b"]
+rollout_sets = ["original_clean", "main_only_v1"]
+[grid]
+scope = ["cot"]
+[options]
+samples = 4
+concurrency = 32
+bin_size = 4

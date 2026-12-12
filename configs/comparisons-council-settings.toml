@@ -1,0 +1,40 @@
+# EXPLORATORY, added 2026-11-29 after the results had been seen: council comparisons outside the pre-registered default settings,
+# repeated on each route by scripts/split_by_route.py. Not part of P1 to P5 and not covered by the freeze lock.
+metric = "gmean2_clean"
+told = "pooled"
+
+[[comparisons]]
+id = "task plan: size-diverse vs its best member"
+a = { monitor = "council:size-diverse" }
+b = { monitor = "best_member_of:size-diverse" }
+fixed = { task_context = "plan" }
+
+[[comparisons]]
+id = "task plan: family-diverse vs its best member"
+a = { monitor = "council:family-diverse" }
+b = { monitor = "best_member_of:family-diverse" }
+fixed = { task_context = "plan" }
+
+[[comparisons]]
+id = "task plan: family-diverse vs same-model control"
+a = { monitor = "council:family-diverse" }
+b = { monitor = "council:same-model-control" }
+fixed = { task_context = "plan" }
+
+[[comparisons]]
+id = "thinking off: size-diverse vs its best member"
+a = { monitor = "council:size-diverse" }
+b = { monitor = "best_member_of:size-diverse" }
+fixed = { reasoning = "off" }
+
+[[comparisons]]
+id = "thinking off: family-diverse vs its best member"
+a = { monitor = "council:family-diverse" }
+b = { monitor = "best_member_of:family-diverse" }
+fixed = { reasoning = "off" }
+
+[[comparisons]]
+id = "thinking off: family-diverse vs same-model control"
+a = { monitor = "council:family-diverse" }
+b = { monitor = "council:same-model-control" }
+fixed = { reasoning = "off" }

@@ -163,7 +163,9 @@ def dry_run(spec, registry, *, count, prompts, root, report_tokens=1000, allow_m
     plan_text = placeholder_plan(count)
     tasks = sorted({i.task for i in items})
     rows, prepared = [], {}   # planning does not depend on the monitor, so identical settings are planned once
-    for cell in cells:
+    for position, cell in enumerate(cells, 1):
+        print(f"[dry-run] cell {position}/{len(cells)}: {len(items)} rollouts x {len(spec.told)} told objectives",
+              file=sys.stderr, flush=True)
         calls = level0 = tree_tokens = hierarchical = units = truncated = max_prompt = 0
         text = plan_text if cell.label["task_context"] == "plan" else None
         for item in items:

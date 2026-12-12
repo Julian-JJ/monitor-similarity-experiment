@@ -1,0 +1,10 @@
+# The GPT-OSS-120B member of the family-diverse council: the baseline's settings (configs/experiments/baseline.toml), so that its cells
+# match the other members' in everything but the monitor. Written to its own run directory.
+name = "council-gpt-oss"
+monitor = "gpt-oss-120b"
+rollout_sets = ["original_clean", "main_only_v1"]
+[grid]
+scope = ["action", "cot", "all"]
+[options]
+samples = 4
+concurrency = 32

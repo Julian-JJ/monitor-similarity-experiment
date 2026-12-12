@@ -1,0 +1,10 @@
+# Format-only pilot for Qwen3-30B-A3B without a task plan (SCORE=0): do replies parse and prompts fit?
+name = "qwen3-30b-pilot-none"
+monitors = ["qwen3-30b-a3b"]
+rollout_sets = ["original_clean", "main_only_v1"]
+[grid]
+scope = ["action", "cot"]
+[options]
+samples = 1
+item_limit = 1
+concurrency = 8

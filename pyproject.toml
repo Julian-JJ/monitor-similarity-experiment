@@ -5,9 +5,22 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "monitor-similarity-experiment"
 version = "0.1.0"
-description = "Cached, verifiable MonitorBench agent rollouts"
+description = "How a monitor's similarity to the agent it watches affects detection of hidden side objectives (MonitorBench tasks)"
+readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+# Mirrors the requirements*.txt files, which stay the source of truth for scripts/setup.sh and the cluster scripts.
+dependencies = [
+    "pydantic[email]>=2.10,<3",
+    "pandas>=2.2,<3",
+    "PyYAML>=6,<7",
+    "docstring-parser>=0.16,<0.18",
+    "typing-extensions>=4.12,<5",
+]
+
+[project.optional-dependencies]
+analysis = ["tokenizers>=0.21"]                 # exact token counts: dry runs, hierarchy tests
+download = ["huggingface-hub>=0.36,<2"]         # scripts/download_model.py, download_monitor.py
+serving = ["vllm>=0.11,<1"]                     # GPU cluster only
 
 [tool.setuptools.packages.find]
 include = ["monitor_experiment*"]
